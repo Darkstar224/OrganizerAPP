@@ -55,6 +55,13 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .run strong{display:block}
 .run span{font-size:14px;color:var(--dim)}
 .day>button{width:100%}
+.day ul:last-child{margin-bottom:0}
+.dayadd{display:flex;gap:8px}
+.dayadd button{flex:1;padding:0 8px}
+.dayadd .rest{background:none;color:var(--text)}
+#lifting .klass:first-child{margin-top:10px}
+#lifting .klass .gname{font-weight:700}
+#lifting .kpanel>button{width:100%}
 .lift{display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"name del" "boxes boxes";align-items:end;gap:6px 4px;background:var(--raise);border-radius:12px;padding:8px;margin-bottom:8px}
 .lift .lname{grid-area:name;resize:none;overflow:hidden;height:48px;min-height:48px;font-weight:650;overflow-wrap:anywhere}
 .lift .icon{grid-area:del;width:40px}
@@ -115,6 +122,14 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .chev{flex:none;color:var(--dim);transition:transform .2s}
 .open .chev{transform:rotate(180deg)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hwrow{display:flex;align-items:center;gap:10px}
+.hwrow .title{flex:1}
+.hwdue{flex:none;font-size:14px;color:var(--dim);white-space:nowrap}
+.hwdue.late{color:var(--redtext);font-weight:650}
+.hwpri{flex:none;width:28px;height:28px;border-radius:8px;background:var(--raise);border:1px solid var(--line)}
+.hwpri[data-p=Low]{background:#1f7a3a;border-color:#3fae60}
+.hwpri[data-p=Medium]{background:#ffd21f;border-color:#ffd21f}
+.hwpri[data-p=High]{background:#650006;border-color:#8f1a20}
 .chip{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--raise);color:var(--dim);overflow-wrap:anywhere}
 .chip.High{background:var(--red);color:var(--on)}.chip.Medium{color:var(--redtext)}.chip.Low{color:var(--text)}
 .chip.overdue{background:var(--red);color:var(--on)}.chip.today{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
@@ -355,13 +370,13 @@ const GAMES='games', WRITING='writing'; /* these tabs list games or worlds, then
 const WSTATUS={todo:'To Do',drafting:'Drafting',editing:'Editing',finished:'Finished'};
 const UNITS={min:'min',mi:'mi',km:'km'};
 const validRun=r=>DAYS.includes(r.day)&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
-const defaults=()=>({version:7,worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
+const defaults=()=>({version:8,restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
 
 /* Validate and clean anything from storage or an imported file. Throws if unusable. */
 function normalize(d){
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(!obj(d)||!Array.isArray(d.tasks)||!Array.isArray(d.categories))throw new Error('This is not an Organizer backup.');
-  if(d.version>7)throw new Error('This backup is from a newer version of the app.');
+  if(d.version>8)throw new Error('This backup is from a newer version of the app.');
   const str=(v,f='')=>typeof v==='string'?v:f;
   const unique=()=>{const seen=new Set();return v=>{let id=str(v)||uid();while(seen.has(id))id=uid();seen.add(id);return id}};
   const cid=unique(), tid=unique();
@@ -410,7 +425,9 @@ function normalize(d){
       tasks:nested(pr.tasks,'writing task',t=>({title:named(t.title),description:str(t.description),
         status:Object.hasOwn(WSTATUS,t.status)?t.status:'todo',
         comments:nested(t.comments,'comment',c=>({text:str(c.text)}))}))}))}));
-  return{version:7,categories,tasks,runs,lifts,courses,games,worlds};
+  /* a day cannot be both a rest day and have runs */
+  const restDays=DAYS.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
+  return{version:8,categories,tasks,runs,lifts,courses,games,worlds,restDays};
 }
 
 /* ---------- Storage ---------- */
@@ -512,6 +529,12 @@ function dueChip(t){
   else text='Due '+text;
   return`<span class="chip ${cls}">${esc(text)}</span>`;
 }
+function hwDue(t){
+  if(!t.due)return'';
+  const [y,m,d]=t.due.split('-').map(Number), late=t.status!=='done'&&t.due<today();
+  const text=new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',...(y!==new Date().getFullYear()&&{year:'numeric'})});
+  return`<span class="hwdue ${late?'late':''}" ${late?'title="Overdue"':''}>${text}</span>`;
+}
 function visible(){
   const q=query.toLowerCase(), rank={High:0,Medium:1,Low:2,'':3};
   return state.tasks.filter(t=>t.category===tab&&(tab!==HOMEWORK||t.cls===openClass)&&(filter==='any'||t.status===filter)&&
@@ -532,7 +555,7 @@ const statusHTML=t=>`<select class="status" data-field="status" data-s="${t.stat
 const chipsHTML=t=>`<span class="chip">${esc(label(cat(t.category)))}</span>${t.priority?`<span class="chip ${t.priority}">${t.priority} priority</span>`:''}${dueChip(t)}`;
 function cardHTML(t){
   if(t.category===HOMEWORK)return`<article class="card ${t.status==='done'?'done':''}" data-id="${esc(t.id)}">
-  <button class="head" data-act="edit"><span class="titlerow"><span class="title">${esc(t.title)}</span></span><span class="meta">${chipsHTML(t)}</span></button>
+  <button class="head" data-act="edit"><span class="hwrow"><span class="title">${esc(t.title)}</span>${hwDue(t)}<span class="hwpri" data-p="${t.priority}" aria-label="${t.priority?t.priority+' priority':'No priority'}"></span></span></button>
   <div class="foot">${statusHTML(t)}</div>
   </article>`;
   const o=open.has(t.id), p=progress(t), c=cat(t.category), extra=countText(t).trim();
@@ -558,10 +581,18 @@ function renderList(animate){
   list.querySelectorAll('.item textarea').forEach(grow);
   if(animate){list.classList.remove('fade');void list.offsetWidth;list.classList.add('fade')}
 }
+function runHTML(r){
+  const len=`${r.length} ${UNITS[r.unit]}`, bpm=r.bpmMin===r.bpmMax?`${r.bpmMin} BPM`:`${r.bpmMin}–${r.bpmMax} BPM`;
+  return`<li class="run" data-run="${esc(r.id)}">${r.title?`<span class="run-title">${esc(r.title)}</span>`:''}<div><strong>${len}</strong><span>${bpm}</span></div><button type="button" class="icon" data-remove aria-label="Remove ${dayName(r.day)} run: ${r.title?esc(r.title)+', ':''}${len}, ${bpm}">✕</button></li>`;
+}
 function renderRuns(){
-  $('#running').innerHTML=DAYS.map(day=>`<div class="day"><h2>${dayName(day)}</h2><ul>${state.runs.filter(r=>r.day===day).map(r=>{
-    const len=`${r.length} ${UNITS[r.unit]}`, bpm=r.bpmMin===r.bpmMax?`${r.bpmMin} BPM`:`${r.bpmMin}–${r.bpmMax} BPM`;
-    return`<li class="run" data-run="${esc(r.id)}">${r.title?`<span class="run-title">${esc(r.title)}</span>`:''}<div><strong>${len}</strong><span>${bpm}</span></div><button type="button" class="icon" data-remove aria-label="Remove ${dayName(day)} run: ${r.title?esc(r.title)+', ':''}${len}, ${bpm}">✕</button></li>`}).join('')}</ul><button type="button" data-day="${day}" aria-label="Add run on ${dayName(day)}">+ Add run</button></div>`).join('');
+  $('#running').innerHTML=DAYS.map(day=>{
+    const runs=state.runs.filter(r=>r.day===day), rest=state.restDays.includes(day), name=dayName(day);
+    const body=rest
+      ?`<ul><li class="run"><span class="run-title">Rest day</span><button type="button" class="icon" data-unrest="${day}" aria-label="Remove rest day from ${name}">✕</button></li></ul>`
+      :`<ul>${runs.map(runHTML).join('')}</ul><div class="dayadd"><button type="button" data-day="${day}" aria-label="Add run on ${name}">+ Add run</button>${runs.length?'':`<button type="button" class="rest" data-rest="${day}" aria-label="Make ${name} a rest day">+ Rest day</button>`}</div>`;
+    return`<div class="day"><h2>${name}</h2>${body}</div>`;
+  }).join('');
 }
 function liftHTML(l){
   const box=k=>`<label>${LIFT_FIELDS[k]}<input type="text" data-lift="${k}" value="${esc(l[k])}" maxlength="40" autocomplete="off" enterkeyhint="done"></label>`;
@@ -569,8 +600,15 @@ function liftHTML(l){
 }
 /* Long names wrap. Heights can only be measured while the Lifting tab is on screen. */
 const growNames=()=>{if($('#lifting').offsetParent)document.querySelectorAll('.lname').forEach(grow)};
+let openSplit=null; /* which lifting day is expanded; null = all closed */
 function renderLifts(){
-  $('#lifting').innerHTML=Object.entries(SPLIT).map(([day,name])=>`<div class="day"><h2>${name}</h2><ul>${state.lifts.filter(l=>l.day===day).map(liftHTML).join('')}</ul><button type="button" data-split="${day}" aria-label="Add exercise to ${name}">+ Add exercise</button></div>`).join('');
+  $('#lifting').innerHTML=Object.entries(SPLIT).map(([day,name])=>{
+    const on=openSplit===day, lifts=state.lifts.filter(l=>l.day===day), count=lifts.length;
+    return`<section class="klass ${on?'on':''}" data-splitday="${day}"><div class="krow">
+      <button type="button" class="gname" data-toggle="${day}" aria-expanded="${on}">${name}</button>
+      <button type="button" class="kopen" data-toggle="${day}" aria-expanded="${on}" aria-label="Show exercises for ${name}">${count?count+' ':''}${on?'▲':'▼'}</button></div>
+      ${on?`<div class="kpanel"><ul>${lifts.map(liftHTML).join('')}</ul><button type="button" data-split="${day}" aria-label="Add exercise to ${name}">+ Add exercise</button></div>`:''}</section>`;
+  }).join('');
   growNames();
 }
 const unassigned=()=>state.tasks.filter(t=>t.category===HOMEWORK&&!t.cls);
@@ -605,7 +643,9 @@ function renderClasses(){
   $('.dock').hidden=ownLayout||isHomework;
   $('#classAdd').hidden=!(isHomework&&openClass); /* classes 1-7, not Unassigned */
 }
-function renderSeg(){$('#search').placeholder=tab===HOMEWORK?'Search titles':'Search titles, notes, checklists';
+function renderSeg(){$('#search').hidden=tab===HOMEWORK; /* Homework uses the status filters only */
+  if(tab===HOMEWORK&&query){query='';$('#search').value=''}
+
   $('#seg').innerHTML=Object.entries({any:'Any',...STATUS}).filter(([k])=>!(tab===HOMEWORK&&k==='done')).map(([k,v])=>`<button data-f="${k}" aria-pressed="${filter===k}">${v}</button>`).join('')}
 function render(animate){
   if(!cat(tab))tab=state.categories[0].id;
@@ -973,10 +1013,15 @@ $('#running').onclick=e=>{
   if(b.dataset.day){
     runDay=b.dataset.day;$('#runForm').reset();$('#runError').hidden=true;
     $('#runH').textContent='Add run: '+dayName(runDay);$('#runDlg').showModal();$('#rLen').focus();
+  }else if(b.dataset.rest){
+    state.restDays.push(b.dataset.rest);save();renderRuns();
+  }else if(b.dataset.unrest){
+    const day=b.dataset.unrest;state.restDays=state.restDays.filter(d=>d!==day);save();renderRuns();
+    toast('Rest day removed',()=>{if(!state.restDays.includes(day)&&!state.runs.some(r=>r.day===day))state.restDays.push(day)},REMOVAL);
   }else{
     const id=b.closest('.run').dataset.run, i=state.runs.findIndex(r=>r.id===id), [gone]=state.runs.splice(i,1);
     save();renderRuns();
-    toast('Run removed',()=>state.runs.splice(i,0,gone),REMOVAL);
+    toast('Run removed',()=>{state.restDays=state.restDays.filter(d=>d!==gone.day);state.runs.splice(i,0,gone)},REMOVAL);
   }
 };
 $('#runForm').onsubmit=e=>{
@@ -996,7 +1041,18 @@ let liftDay='';
 const lift=el=>state.lifts.find(l=>l.id===el.closest('.lift').dataset.id);
 $('#lifting').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.split){
+  if(b.dataset.toggle){
+    const day=b.dataset.toggle, control=b.className;
+    transition(async()=>{
+      const panel=d=>$(`#lifting [data-splitday="${d}"] .kpanel`);
+      const next=openSplit===day?null:day;
+      const end=openSplit?await collapse(panel(openSplit)):null;
+      openSplit=next;renderLifts();end?.();
+      const now=$(`#lifting [data-splitday="${day}"]`);
+      now.querySelector(`.${control}`).focus({preventScroll:true});
+      if(next){await expand(panel(next));now.scrollIntoView({block:'nearest',behavior:lessMotion()?'auto':'smooth'})}
+    });
+  }else if(b.dataset.split){
     liftDay=b.dataset.split;$('#liftForm').reset();
     $('#liftH').textContent='Add exercise: '+SPLIT[liftDay];$('#liftDlg').showModal();$('#lName').focus();
   }else{
@@ -1069,10 +1125,10 @@ $('#file').onchange=async e=>{
 async function applyImport(next,msg){
   flush();
   if(!store.set(SAFETY,JSON.stringify(state))&&!await ask('A safety copy of your current data could not be saved. Continue anyway?','Continue'))return false;
-  state=next;blocked=false;open.clear();openClass=null;for(const T of TREES)T.open={top:null,project:null};tab=state.categories[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
+  state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=state.categories[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
   warn('');save();$('#importDlg').close();closeSettings();render();toast(msg);
 }
-$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, games, worlds and categories with the backup?','Replace'))applyImport(incoming,'Backup restored')};
+$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds and categories with the backup?','Replace'))applyImport(incoming,'Backup restored')};
 $('#mergeBtn').onclick=()=>{
   const next=structuredCopy(state);
   for(const c of incoming.categories)if(!next.categories.some(x=>x.id===c.id))next.categories.push(c);
@@ -1081,6 +1137,7 @@ $('#mergeBtn').onclick=()=>{
     if(i<0)next.tasks.push(t);else if(t.updated>next.tasks[i].updated)next.tasks[i]=t;
   }
   for(const r of incoming.runs)if(!next.runs.some(x=>x.id===r.id))next.runs.push(r);
+  next.restDays=[...new Set([...next.restDays,...incoming.restDays])]; /* normalize drops any that now have runs */
   for(const l of incoming.lifts){
     const i=next.lifts.findIndex(x=>x.id===l.id);
     if(i<0)next.lifts.push(l);else if(l.updated>next.lifts[i].updated)next.lifts[i]=l;
