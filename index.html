@@ -87,7 +87,7 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .kpanel .card{background:var(--bg)}
 .krow .gname{flex:1;min-width:0;background:none;border:0;color:var(--text);text-align:left;padding:6px 6px;font-size:17px;overflow-wrap:anywhere}
 .krow .icon{width:40px}
-#addGameBtn,#addWorldBtn,.addProject,.addTask{width:100%}
+#addGameBtn,#addWorldBtn,#addCodeBtn,.addProject,.addTask{width:100%}
 .krow .gname small{display:block;margin-top:4px;font-size:15px;font-weight:400;color:var(--dim);white-space:pre-wrap}
 .klass.proj{background:var(--raise);margin-bottom:8px}
 .proj>.kpanel>.addTask{margin-top:0}
@@ -104,6 +104,47 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .materials .mamount{max-width:45%;text-align:right;font-weight:700}
 .gfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .gfoot button{margin-left:auto}
+.gtask.done{background:var(--done)}
+.donecheck{flex:none;width:26px;height:26px;margin-top:10px;border-radius:50%;background:#1f7a3a;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.krow .gname .ptype{color:var(--redtext);font-weight:650;margin-top:2px}
+.gtop .itext{font-weight:400;white-space:pre-wrap}
+.leftoff{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:start}
+.ccol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
+.ccol h2{margin:0;font-size:17px}
+.ccol ul{list-style:none;margin:8px 0 0;padding:0}
+.cdate{margin:2px 0 8px;font-size:13px;color:var(--dim)}
+.cprog{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cbar{flex:1;height:10px;border-radius:99px;background:var(--raise);border:1px solid var(--line);overflow:hidden}
+.cbar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.ccount{font-size:13px;font-weight:700;white-space:nowrap}
+.chore{border-radius:10px;margin-bottom:4px}
+.chore label{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;min-height:44px;cursor:pointer}
+.chore input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.cbox{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--red);display:grid;place-items:center;font-size:15px;font-weight:700;color:transparent}
+.chore input:checked+.cbox{background:var(--red);color:var(--on)}
+.chore input:focus-visible+.cbox{outline:3px solid var(--text);outline-offset:2px}
+.cname{flex:1;min-width:0;overflow-wrap:anywhere;padding-top:1px}
+.cname small{display:block;font-size:12px;color:var(--dim)}
+.chore.done .cname{text-decoration:line-through;color:var(--dim)}
+.chore.missed{background:rgba(198,40,40,.26);box-shadow:inset 3px 0 0 #c62828}
+.ccol .empty{margin:8px 0 0;padding:0;font-size:14px;color:var(--dim);text-align:left}
+#choreTomorrow li{padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#choreTomorrow li:last-child{border-bottom:0}
+#addChoreBtn{width:100%;margin-bottom:10px}
+#allChores .kpanel li{display:flex;align-items:center;gap:4px;padding:4px 0 4px 6px;border-top:1px solid var(--line)}
+#allChores .kpanel li:first-child{border-top:0}
+#allChores .cinfo{flex:1;min-width:0;overflow-wrap:anywhere}
+#allChores .cinfo small{display:block;color:var(--dim);font-size:14px}
+.wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wdays button{padding:0;min-height:44px;min-width:0;background:var(--bg);color:var(--text);border:2px solid var(--line)}
+.wdays button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.cerr{color:var(--redtext);margin:0 0 12px}
+.lohead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.lohead .label{margin:0}
+.lodate{font-size:13px;color:var(--dim)}
+#code textarea[data-leftoff]{min-height:96px}
+.status[data-s=fixed]{border:2px solid var(--text)}
 .status[data-s=drafting]{border-color:var(--red);background:var(--tint)}
 .status[data-s=editing]{border:2px dashed var(--redtext)}
 .status[data-s=finished]{border:2px solid var(--text)}
@@ -146,6 +187,9 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .check input{width:26px;height:26px;min-height:0;accent-color:var(--red)}
 .item textarea{resize:none;overflow:hidden;min-height:48px;height:48px}
 .item.on textarea{color:var(--dim);text-decoration:line-through}
+.edit{flex:none;width:40px;padding:0;background:none;border:0;color:var(--text)}
+.edit svg{width:20px;height:20px;fill:currentColor;display:block;margin:auto}
+.krow .edit,.gtop .edit,.materials .edit,.comments .edit{width:40px}
 .icon{flex:none;width:48px;padding:0;background:none;border:0;color:var(--dim);font-size:20px}
 .row{display:flex;gap:8px}
 .row>*{flex:1}
@@ -169,10 +213,19 @@ dialog h2{margin:0 0 14px;font-size:19px}
 .sethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
 .sethead h2{margin:0}
 .sethead .icon{width:48px;color:var(--text);font-size:22px}
-#settingsDlg>button,#schemes{width:100%}
-#schemeBtn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#settingsDlg>button,#schemes,#tabsPanel{width:100%}
+#schemeBtn,#tabsBtn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #settingsDlg .setbtn{background:var(--bg);color:var(--text);border:2px solid var(--red)}
-#schemes{margin-bottom:14px;flex:none}
+#schemes,#tabsPanel{margin-bottom:14px;flex:none}
+#tabsPanel .hint{margin:2px 2px 10px;font-size:14px;color:var(--dim)}
+#tabRows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#tabRows li{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px}
+#tabRows .tname{flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere}
+#tabRows li.off .tname{color:var(--dim);font-weight:400}
+#tabRows button{flex:none;min-width:44px;padding:0 8px}
+#tabRows .vis{min-width:76px;background:var(--bg);color:var(--text);border:2px solid var(--red)}
+#tabRows li.off .vis{border-color:var(--line);color:var(--dim)}
+#tabRows button:disabled{opacity:.35}
 #schemes h3{margin:6px 0 10px;font-size:14px;color:var(--dim)}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:12px 8px;margin-bottom:12px}
 #schemes button{width:100%;max-width:64px;aspect-ratio:1;min-height:0;padding:0;border:2px solid #808080;border-radius:14px}
@@ -205,6 +258,28 @@ dialog h2{margin:0 0 14px;font-size:19px}
   <div id="games" hidden>
     <div id="gameList"></div>
     <button type="button" id="addGameBtn">+ Add game</button>
+  </div>
+  <div id="chores" hidden>
+    <div class="cols">
+      <section class="ccol" aria-labelledby="todayH">
+        <h2 id="todayH">Today</h2><p class="cdate" id="choreDate"></p>
+        <div class="cprog"><div class="cbar" id="choreBar" role="progressbar" aria-label="Chores done today" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i></i></div><span class="ccount" id="choreCount"></span></div>
+        <ul id="choreToday"></ul>
+      </section>
+      <section class="ccol" aria-labelledby="tomorrowH">
+        <h2 id="tomorrowH">Tomorrow</h2><p class="cdate" id="choreTomorrowDate"></p>
+        <ul id="choreTomorrow"></ul>
+      </section>
+    </div>
+    <button type="button" id="addChoreBtn">+ Add chore</button>
+    <section class="klass" id="allChores"><div class="krow">
+      <button type="button" class="gname" id="allChoresBtn" aria-expanded="false">All chores</button>
+      <button type="button" class="kopen" id="allChoresArrow" aria-label="Show all chores" tabindex="-1"></button></div>
+      <div class="kpanel" id="choreAll" hidden></div></section>
+  </div>
+  <div id="code" hidden>
+    <div id="codeList"></div>
+    <button type="button" id="addCodeBtn">+ Add project</button>
   </div>
   <div id="worlds" hidden>
     <div id="worldList"></div>
@@ -313,6 +388,29 @@ dialog h2{margin:0 0 14px;font-size:19px}
   </form>
 </dialog>
 
+<dialog id="choreDlg" aria-labelledby="choreH">
+  <form id="choreForm">
+    <h2 id="choreH">Add chore</h2>
+    <div class="field"><label class="label" for="chName">Chore</label><input id="chName" maxlength="100" autocomplete="off" enterkeyhint="done"></div>
+    <div class="field"><label class="label" for="chRepeat">Repeats</label><select id="chRepeat"><option value="daily">Every day</option><option value="weekly">Certain days of the week</option><option value="once">Just once</option></select></div>
+    <div class="field" id="chDaysF" hidden><span class="label" id="chDaysL">Days</span><div class="wdays" id="chDays" role="group" aria-labelledby="chDaysL"></div></div>
+    <div class="field" id="chDateF" hidden><label class="label" for="chDate">Date</label><input id="chDate" type="date"></div>
+    <p id="chErr" class="cerr" role="alert" hidden></p>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="primary" id="chSave">Add chore</button></div>
+  </form>
+</dialog>
+
+<dialog id="entryDlg" aria-labelledby="entryH">
+  <form id="entryForm">
+    <h2 id="entryH"></h2>
+    <div class="field" id="eNameF"><label class="label" for="eName" id="eNameL"></label><input id="eName" maxlength="100" autocomplete="off" enterkeyhint="done"></div>
+    <div class="field" id="eTypeF"><label class="label" for="eType">Type</label><select id="eType"></select></div>
+    <div class="field" id="eDescF"><label class="label" for="eDesc">Description (optional)</label><textarea id="eDesc" rows="4" maxlength="2000"></textarea></div>
+    <div class="field" id="eTextF"><label class="label" for="eText" id="eTextL"></label><textarea id="eText" rows="5" maxlength="2000"></textarea></div>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="primary" id="eSave">Save</button></div>
+  </form>
+</dialog>
+
 <dialog id="settingsDlg" aria-labelledby="settingsH">
   <div class="sethead"><h2 id="settingsH">Settings</h2><button type="button" class="icon" data-close aria-label="Close settings">✕</button></div>
   <button type="button" class="setbtn" id="schemeBtn" aria-expanded="false" aria-controls="schemes"><span>Color scheme</span><span aria-hidden="true">▼</span></button>
@@ -320,6 +418,8 @@ dialog h2{margin:0 0 14px;font-size:19px}
     <h3 id="bgH">Background</h3><div class="swatches" id="bgSwatches" role="group" aria-labelledby="bgH"></div>
     <h3 id="acH">Secondary</h3><div class="swatches" id="acSwatches" role="group" aria-labelledby="acH"></div>
   </div>
+  <button type="button" class="setbtn" id="tabsBtn" aria-expanded="false" aria-controls="tabsPanel"><span>Tab arrangement</span><span aria-hidden="true">▼</span></button>
+  <div id="tabsPanel" hidden><p class="hint">Use the arrows to reorder. Hidden tabs keep all their data.</p><ul id="tabRows"></ul></div>
   <button type="button" id="backupBtn" aria-haspopup="dialog">Backup</button>
 </dialog>
 
@@ -366,22 +466,25 @@ const SPLIT={push:'Push',pull:'Pull',legs:'Legs',rest:'Rest'};
 const LIFT_FIELDS={sets:'Sets',reps:'Reps',weight:'Weight',progress:'Progress'};
 const HOMEWORK='homework', CLASSES=[1,2,3,4,5,6,7]; /* class 0 means Unassigned */
 const blankCourses=()=>CLASSES.map(()=>({name:'',updated:0}));
+const CHORES='chores', ymdOf=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); /* a chore list, by day */
+const CODE='code', CTYPES={game:'Game',app:'App',model:'3D model',script:'Script',other:'Other'}, BSTATUS={open:'Open',fixed:'Fixed'};
 const GAMES='games', WRITING='writing'; /* these tabs list games or worlds, then projects and tasks */
 const WSTATUS={todo:'To Do',drafting:'Drafting',editing:'Editing',finished:'Finished'};
 const UNITS={min:'min',mi:'mi',km:'km'};
 const validRun=r=>DAYS.includes(r.day)&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
-const defaults=()=>({version:8,restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
+const defaults=()=>({version:10,chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Chores']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
 
 /* Validate and clean anything from storage or an imported file. Throws if unusable. */
 function normalize(d){
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(!obj(d)||!Array.isArray(d.tasks)||!Array.isArray(d.categories))throw new Error('This is not an Organizer backup.');
-  if(d.version>8)throw new Error('This backup is from a newer version of the app.');
+  if(d.version>10)throw new Error('This backup is from a newer version of the app.');
   const str=(v,f='')=>typeof v==='string'?v:f;
   const unique=()=>{const seen=new Set();return v=>{let id=str(v)||uid();while(seen.has(id))id=uid();seen.add(id);return id}};
   const cid=unique(), tid=unique();
   const categories=d.categories.filter(obj).map(c=>({id:cid(c.id),name:str(c.name).trim()||'Untitled',emoji:str(c.emoji)}));
   if(!categories.length)categories.push(...defaults().categories);
+  if(!categories.some(c=>c.id===CHORES))categories.push({id:CHORES,name:'Chores',emoji:''}); /* tab added after older saves */
   const tasks=d.tasks.map(t=>{
     if(!obj(t))throw new Error('The file contains a damaged task.');
     let category=str(t.category);
@@ -425,9 +528,25 @@ function normalize(d){
       tasks:nested(pr.tasks,'writing task',t=>({title:named(t.title),description:str(t.description),
         status:Object.hasOwn(WSTATUS,t.status)?t.status:'todo',
         comments:nested(t.comments,'comment',c=>({text:str(c.text)}))}))}))}));
+  /* Programming: projects with tasks, bugs (with notes) and ideas */
+  const codeProjects=nested(d.codeProjects,'coding project',p=>({name:named(p.name),type:Object.hasOwn(CTYPES,p.type)?p.type:'other',description:str(p.description),
+    leftOff:str(p.leftOff),leftOffAt:Number(p.leftOffAt)||0,
+    tasks:nested(p.tasks,'coding task',t=>({title:named(t.title),description:str(t.description),status:Object.hasOwn(STATUS,t.status)?t.status:'todo'})),
+    bugs:nested(p.bugs,'bug',b=>({title:named(b.title),description:str(b.description),status:Object.hasOwn(BSTATUS,b.status)?b.status:'open',notes:nested(b.notes,'bug note',n=>({text:str(n.text)}))})),
+    ideas:nested(p.ideas,'idea',i=>({text:str(i.text)}))}));
+  /* chores: daily, certain weekdays, or once; `done` lists the dates each was checked off */
+  const ymd=/^\d{4}-\d{2}-\d{2}$/;
+  const chores=nested(d.chores,'chore',c=>{
+    const days=[...new Set((Array.isArray(c.days)?c.days:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort();
+    let repeat=['daily','weekly','once'].includes(c.repeat)?c.repeat:'daily';
+    if(repeat==='weekly'&&!days.length)repeat='daily';
+    if(repeat==='once'&&!ymd.test(c.date))repeat='daily';
+    return{name:named(c.name),repeat,days,date:ymd.test(c.date)?c.date:'',since:ymd.test(c.since)?c.since:ymdOf(new Date()),
+      done:[...new Set((Array.isArray(c.done)?c.done:[]).filter(x=>ymd.test(x)))].sort().slice(-30)};
+  });
   /* a day cannot be both a rest day and have runs */
   const restDays=DAYS.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
-  return{version:8,categories,tasks,runs,lifts,courses,games,worlds,restDays};
+  return{version:10,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores};
 }
 
 /* ---------- Storage ---------- */
@@ -518,6 +637,14 @@ let openClass=null; /* which Homework class is expanded; null = none */
 let day='', tab=state.categories[0].id, filter='any', query='', open=new Set(), editing=null;
 const task=id=>state.tasks.find(t=>t.id===id);
 const cat=id=>state.categories.find(c=>c.id===id);
+/* Which tabs show, and in what order: a per-device preference. Hiding a tab never touches its data. */
+const TABPREF=KEY+'.tabs';
+let tabPref={order:[],hidden:[]};
+try{const c=JSON.parse(store.get(TABPREF));if(Array.isArray(c.order)&&Array.isArray(c.hidden))tabPref={order:c.order.filter(x=>typeof x==='string'),hidden:c.hidden.filter(x=>typeof x==='string')}}catch{}
+/* every tab in the chosen order; tabs the preference has not seen yet go at the end */
+const orderedTabs=()=>{const all=state.categories, seen=tabPref.order.map(id=>all.find(c=>c.id===id)).filter(Boolean);return[...new Set([...seen,...all])]};
+const shownTabs=()=>{const list=orderedTabs().filter(c=>!tabPref.hidden.includes(c.id));return list.length?list:[state.categories[0]]};
+const saveTabPref=()=>store.set(TABPREF,JSON.stringify(tabPref));
 const label=c=>c.name; /* emojis are no longer shown */
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function dueChip(t){
@@ -543,9 +670,9 @@ function visible(){
 }
 function renderTabs(){
   const open_=state.tasks.filter(t=>t.status!=='done');
-  const btn=(id,text)=>{const n=id===WORKOUTS||id===GAMES||id===WRITING?0:open_.filter(t=>t.category===id).length;return`<button class="tab" data-tab="${esc(id)}" aria-pressed="${tab===id}">${esc(text)}${n?`<small>${n}</small>`:''}</button>`};
+  const btn=(id,text)=>{const n=id===WORKOUTS||id===GAMES||id===WRITING||id===CODE||id===CHORES?0:open_.filter(t=>t.category===id).length;return`<button class="tab" data-tab="${esc(id)}" aria-pressed="${tab===id}">${esc(text)}${n?`<small>${n}</small>`:''}</button>`};
   const el=$('#tabs'), x=el.scrollLeft;
-  el.innerHTML=state.categories.map(c=>btn(c.id,label(c))).join('');
+  el.innerHTML=shownTabs().map(c=>btn(c.id,label(c))).join('');
   el.scrollLeft=x;
 }
 const progress=t=>{const n=t.checklist.length,d=t.checklist.filter(i=>i.done).length;return{n,d,pct:n?d/n*100:0}};
@@ -600,6 +727,7 @@ function liftHTML(l){
 }
 /* Long names wrap. Heights can only be measured while the Lifting tab is on screen. */
 const growNames=()=>{if($('#lifting').offsetParent)document.querySelectorAll('.lname').forEach(grow)};
+let codeOpen={project:null,section:null}; /* Programming: which project and section are expanded */
 let openSplit=null; /* which lifting day is expanded; null = all closed */
 function renderLifts(){
   $('#lifting').innerHTML=Object.entries(SPLIT).map(([day,name])=>{
@@ -636,7 +764,9 @@ function renderClasses(){
   /* The one task list moves into whichever class is open. */
   const home=expanded?document.querySelector(`.klass[data-class="${openClass}"] .kpanel`):$('main');
   if(view.parentElement!==home)home.append(view);
-  const ownLayout=[WORKOUTS,GAMES,WRITING].includes(tab);
+  const ownLayout=[WORKOUTS,GAMES,WRITING,CODE,CHORES].includes(tab);
+  $('#chores').hidden=tab!==CHORES;
+  $('#code').hidden=tab!==CODE;
   view.hidden=ownLayout||(isHomework&&!expanded);
   $('#worlds').hidden=tab!==WRITING;
   $('#games').hidden=tab!==GAMES;
@@ -648,13 +778,13 @@ function renderSeg(){$('#search').hidden=tab===HOMEWORK; /* Homework uses the st
 
   $('#seg').innerHTML=Object.entries({any:'Any',...STATUS}).filter(([k])=>!(tab===HOMEWORK&&k==='done')).map(([k,v])=>`<button data-f="${k}" aria-pressed="${filter===k}">${v}</button>`).join('')}
 function render(animate){
-  if(!cat(tab))tab=state.categories[0].id;
+  if(!cat(tab)||!shownTabs().some(c=>c.id===tab))tab=shownTabs()[0].id;
   if(tab===HOMEWORK&&filter==='done')filter='any';
   if(openClass===0&&!unassigned().length)openClass=null;
   const isWorkouts=tab===WORKOUTS;
   $('#workouts').hidden=!isWorkouts;
   renderClasses();
-  renderTabs();renderSeg();renderList(animate);renderRuns();renderLifts();renderTrees();
+  renderTabs();renderSeg();renderList(animate);renderRuns();renderLifts();renderTrees();renderCode();renderChores();
 }
 /* Update one card's summary without rebuilding it (keeps focus and keyboard open). */
 function refreshSummary(card,t){
@@ -817,6 +947,7 @@ function applyTheme(){
   const light=text!=='#ffffff', tint=mix(accent,bg,.2);
   const vars={bg,card,raise,text,dim,red:accent,tint,
     line:mix(accent,bg,.45),
+    done:mix(accent,card,.1),
     on:contrast('#ffffff',accent)>=4.5?'#ffffff':'#000000',
     redtext:readable(accent,light?'#000000':'#ffffff',[bg,card,raise],4.8),
     deep:readable(accent,'#000000',['#ffffff'],6)};
@@ -842,7 +973,43 @@ $('#schemes').onclick=e=>{
   colors[key]=color;store.set(THEME,JSON.stringify(colors));applyTheme();
   $(`[data-key="${key}"][data-color="${color}"]`).focus({preventScroll:true});
 };
-$('#settingsDlg').addEventListener('close',()=>showSchemes(false));
+/* Tab arrangement */
+function renderTabRows(){
+  const list=orderedTabs(), shown=shownTabs().length;
+  $('#tabRows').innerHTML=list.map((c,i)=>{
+    const on=!tabPref.hidden.includes(c.id), n=esc(label(c));
+    return`<li class="${on?'':'off'}" data-id="${esc(c.id)}"><span class="tname">${n}</span>
+      <button type="button" data-move="-1" aria-label="Move ${n} earlier" ${i?'':'disabled'}>▲</button>
+      <button type="button" data-move="1" aria-label="Move ${n} later" ${i<list.length-1?'':'disabled'}>▼</button>
+      <button type="button" class="vis" data-vis aria-pressed="${on}" aria-label="${on?'Hide':'Show'} ${n}" ${on&&shown<2?'disabled title="At least one tab must stay"':''}>${on?'Shown':'Hidden'}</button></li>`;
+  }).join('');
+}
+function showTabsPanel(show){
+  $('#tabsPanel').hidden=!show;$('#tabsBtn').setAttribute('aria-expanded',show);
+  $('#tabsBtn').lastElementChild.textContent=show?'▲':'▼';
+  if(show)renderTabRows();
+}
+$('#tabsBtn').onclick=()=>transition(async()=>{
+  if($('#tabsPanel').hidden){showTabsPanel(true);await expand($('#tabsPanel'))}
+  else{const end=await collapse($('#tabsPanel'));showTabsPanel(false);end()}
+});
+$('#tabRows').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const id=b.closest('li').dataset.id, list=orderedTabs().map(c=>c.id);
+  tabPref.order=list;
+  if(b.dataset.move){
+    const i=list.indexOf(id), j=i+Number(b.dataset.move);
+    if(j<0||j>=list.length)return;
+    [list[i],list[j]]=[list[j],list[i]];
+  }else{
+    tabPref.hidden=tabPref.hidden.includes(id)?tabPref.hidden.filter(x=>x!==id):[...tabPref.hidden,id];
+  }
+  saveTabPref();renderTabRows();
+  const again=$(`#tabRows li[data-id="${CSS.escape(id)}"] ${b.dataset.move?`[data-move="${b.dataset.move}"]`:'[data-vis]'}`);
+  (again&&!again.disabled?again:$(`#tabRows li[data-id="${CSS.escape(id)}"] [data-vis]`))?.focus({preventScroll:true});
+  render(); /* the bar behind the overlay updates, and moves off a tab that was just hidden */
+};
+$('#settingsDlg').addEventListener('close',()=>{showSchemes(false);showTabsPanel(false)});
 applyTheme();
 
 /* ---------- Video Games and Writing ----------
@@ -850,6 +1017,7 @@ applyTheme();
 const byId=(list,id)=>(list||[]).find(x=>x.id===id);
 const toggleHTML=(act,on,what,name,count)=>`<button type="button" class="kopen" data-act="${act}" aria-expanded="${on}" aria-label="Show ${what} for ${esc(name)}">${count?count+' ':''}${on?'▲':'▼'}</button>`;
 const removeHTML=(act,what,name)=>`<button type="button" class="icon" data-act="${act}" aria-label="Remove ${what} ${esc(name)}">✕</button>`;
+const editHTML=(act,what,name)=>`<button type="button" class="edit" data-act="${act}" aria-label="Edit ${what} ${esc(name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`;
 const cap=word=>word[0].toUpperCase()+word.slice(1);
 const TREES=[
   {tab:GAMES,key:'games',noun:'game',note:'material',list:'#gameList',addBtn:'#addGameBtn',dialog:'#gameDlg',form:'#gameForm',field:'#gName',noteDialog:'#materialDlg',
@@ -865,18 +1033,22 @@ for(const T of TREES){
   T.project=ids=>byId(T.top(ids)?.projects,ids.project);
   T.task=ids=>byId(T.project(ids)?.tasks,ids.task);
 }
+const isDone=x=>x.status==='finished'||x.status==='done'||x.status==='fixed';
+const doneLast=list=>[...list.filter(x=>!isDone(x)),...list.filter(isDone)]; /* display order only; the saved order is untouched */
+const CHECK='<span class="donecheck" role="img" aria-label="Finished">✓</span>';
 function taskItemHTML(T,t){
   const status=T.statuses?`<select class="status" data-s="${t.status}" aria-label="Status for ${esc(t.title)}">${Object.entries(T.statuses).map(([k,v])=>`<option value="${k}" ${k===t.status?'selected':''}>${v}</option>`).join('')}</select>`:'';
-  return`<li class="gtask" data-gtask="${esc(t.id)}"><div class="gtop"><div><strong>${esc(t.title)}</strong>${t.description?`<p>${esc(t.description)}</p>`:''}</div>${removeHTML('delTask','task',t.title)}</div>
-    ${t[T.notes].length?`<ul class="${T.notes}" aria-label="${cap(T.notes)}">${t[T.notes].map(n=>`<li data-${T.note}="${esc(n.id)}">${T.noteHTML(n)}${removeHTML('delNote',T.note,T.noteName(n))}</li>`).join('')}</ul>`:''}
+  const done=isDone(t);
+  return`<li class="gtask ${done?'done':''}" data-gtask="${esc(t.id)}"><div class="gtop"><div><strong>${esc(t.title)}</strong>${t.description?`<p>${esc(t.description)}</p>`:''}</div>${done?CHECK:''}${editHTML('editTask','task',t.title)}${removeHTML('delTask','task',t.title)}</div>
+    ${t[T.notes].length?`<ul class="${T.notes}" aria-label="${cap(T.notes)}">${t[T.notes].map(n=>`<li data-${T.note}="${esc(n.id)}">${T.noteHTML(n)}${editHTML('editNote',T.note,T.noteName(n))}${removeHTML('delNote',T.note,T.noteName(n))}</li>`).join('')}</ul>`:''}
     <div class="gfoot">${status}<button type="button" data-act="addNote" aria-label="Add ${T.note} to ${esc(t.title)}">+</button></div></li>`;
 }
 function projectHTML(T,pr){
   const on=T.open.project===pr.id;
   return`<section class="klass proj ${on?'on':''}" data-project="${esc(pr.id)}"><div class="krow">
     <button type="button" class="gname" data-act="toggleProject" aria-expanded="${on}">${esc(pr.name)}${pr.description?`<small>${esc(pr.description)}</small>`:''}</button>
-    ${toggleHTML('toggleProject',on,'tasks',pr.name,pr.tasks.length)}${removeHTML('delProject','project',pr.name)}</div>
-    ${on?`<div class="kpanel"><ul>${pr.tasks.map(t=>taskItemHTML(T,t)).join('')}</ul><button type="button" class="addTask" data-act="addTask">+ Add task</button></div>`:''}</section>`;
+    ${toggleHTML('toggleProject',on,'tasks',pr.name,pr.tasks.length)}${editHTML('editProject','project',pr.name)}${removeHTML('delProject','project',pr.name)}</div>
+    ${on?`<div class="kpanel"><ul>${doneLast(pr.tasks).map(t=>taskItemHTML(T,t)).join('')}</ul><button type="button" class="addTask" data-act="addTask">+ Add task</button></div>`:''}</section>`;
 }
 /* While something is open, its neighbors and their Add button are hidden. */
 function renderTree(T){
@@ -887,7 +1059,7 @@ function renderTree(T){
     const on=open.top===x.id;
     return`<section class="klass ${on?'on':''}" data-${T.noun}="${esc(x.id)}"><div class="krow">
       <button type="button" class="gname" data-act="toggleTop" aria-expanded="${on}">${esc(x.name)}</button>
-      ${toggleHTML('toggleTop',on,'projects',x.name,x.projects.length)}${removeHTML('delTop',T.noun,x.name)}</div>
+      ${toggleHTML('toggleTop',on,'projects',x.name,x.projects.length)}${editHTML('editTop',T.noun,x.name)}${removeHTML('delTop',T.noun,x.name)}</div>
       ${on?`<div class="kpanel">${(open.project?[byId(x.projects,open.project)]:x.projects).map(pr=>projectHTML(T,pr)).join('')}${open.project?'':'<button type="button" class="addProject" data-act="addProject">+ Add project</button>'}</div>`:''}</section>`;
   }).join('');
   $(T.addBtn).hidden=!!current;
@@ -895,19 +1067,27 @@ function renderTree(T){
 const renderTrees=()=>TREES.forEach(renderTree);
 /* Add dialogs: remember which tab and where the new entry belongs. */
 let addTo={};
-function showAdd(dialog,target){addTo=target;const d=$(dialog);d.querySelector('form').reset();d.showModal();d.querySelector('input,textarea').focus()}
-function addSubmit(form,field,dialog,add){
+/* The same dialogs edit an existing entry: `edit` is the entry, `fill` copies its values into the fields. */
+function showAdd(dialog,target,edit,fill){
+  addTo={...target,edit};const d=$(dialog), h=d.querySelector('h2'), go=d.querySelector('.primary');
+  h.dataset.add??=h.textContent;go.dataset.add??=go.textContent;
+  h.textContent=edit?h.dataset.add.replace(/^Add/,'Edit'):h.dataset.add;go.textContent=edit?'Save':go.dataset.add;
+  d.querySelector('form').reset();if(edit)fill();
+  d.showModal();const f=d.querySelector('input,textarea');f.focus();f.select?.()
+}
+function addSubmit(form,field,dialog,add,update){
   $(form).onsubmit=e=>{
     e.preventDefault();
     const name=$(field).value.trim();
     if(!name){$(field).value='';$(field).reportValidity();return}
-    add(name,addTo.tree,addTo.ids);save();$(dialog).close();renderTree(addTo.tree);
+    if(addTo.edit)update(name,addTo.edit);else add(name,addTo.tree,addTo.ids);
+    save();$(dialog).close();renderTree(addTo.tree);
   };
 }
-addSubmit('#projectForm','#pName','#projectDlg',(name,T,ids)=>T.top(ids)?.projects.push({id:uid(),name,description:$('#pDesc').value.trim(),tasks:[]}));
-addSubmit('#gtaskForm','#tName','#gtaskDlg',(title,T,ids)=>T.project(ids)?.tasks.push({id:uid(),title,description:$('#tDesc').value.trim(),[T.notes]:[],...(T.statuses&&{status:'todo'})}));
-addSubmit('#materialForm','#mName','#materialDlg',(name,T,ids)=>T.task(ids)?.materials.push({id:uid(),name,amount:$('#mAmount').value.trim()}));
-addSubmit('#commentForm','#cText','#commentDlg',(text,T,ids)=>T.task(ids)?.comments.push({id:uid(),text}));
+addSubmit('#projectForm','#pName','#projectDlg',(name,T,ids)=>T.top(ids)?.projects.push({id:uid(),name,description:$('#pDesc').value.trim(),tasks:[]}),(name,pr)=>{pr.name=name;pr.description=$('#pDesc').value.trim()});
+addSubmit('#gtaskForm','#tName','#gtaskDlg',(title,T,ids)=>T.project(ids)?.tasks.push({id:uid(),title,description:$('#tDesc').value.trim(),[T.notes]:[],...(T.statuses&&{status:'todo'})}),(title,t)=>{t.title=title;t.description=$('#tDesc').value.trim()});
+addSubmit('#materialForm','#mName','#materialDlg',(name,T,ids)=>T.task(ids)?.materials.push({id:uid(),name,amount:$('#mAmount').value.trim()}),(name,m)=>{m.name=name;m.amount=$('#mAmount').value.trim()});
+addSubmit('#commentForm','#cText','#commentDlg',(text,T,ids)=>T.task(ids)?.comments.push({id:uid(),text}),(text,c)=>{c.text=text});
 /* Remove with a brief Undo. Anything that holds other entries asks first. */
 async function removeEntry(T,getList,item,message,warning){
   if(warning&&!await ask(warning,'Remove'))return;
@@ -917,12 +1097,15 @@ async function removeEntry(T,getList,item,message,warning){
 }
 const idsFrom=(T,el)=>{const at=key=>el.closest(`[data-${key}]`)?.dataset[key];return{top:at(T.noun),project:at('project'),task:at('gtask'),note:at(T.note)}};
 for(const T of TREES){
-  addSubmit(T.form,T.field,T.dialog,name=>{T.items().push({id:uid(),name,projects:[]});navigator.storage?.persist?.().catch(()=>{})});
+  addSubmit(T.form,T.field,T.dialog,name=>{T.items().push({id:uid(),name,projects:[]});navigator.storage?.persist?.().catch(()=>{})},(name,x)=>{x.name=name});
   $(T.addBtn).onclick=()=>showAdd(T.dialog,{tree:T,ids:{}});
   $(T.list).addEventListener('change',e=>{
     if(!T.statuses||!e.target.matches('select.status'))return;
     const t=T.task(idsFrom(T,e.target));if(!t)return;
-    t.status=e.target.dataset.s=e.target.value;save(); /* no redraw, so the picker keeps its place */
+    const li=e.target.closest('.gtask'), oldTop=li.getBoundingClientRect().top, id=li.dataset.gtask;
+    t.status=e.target.value;save();renderTree(T); /* finished tasks move to the bottom */
+    const now=$(`${T.list} [data-gtask="${CSS.escape(id)}"]`);
+    if(now){now.querySelector('select.status').focus({preventScroll:true});slideFrom(now,oldTop)}
   });
   $(T.list).onclick=e=>{
     const b=e.target.closest('button[data-act]');if(!b)return;
@@ -949,12 +1132,240 @@ for(const T of TREES){
     }else if(act==='addProject')showAdd('#projectDlg',{tree:T,ids});
     else if(act==='addTask')showAdd('#gtaskDlg',{tree:T,ids});
     else if(act==='addNote')showAdd(T.noteDialog,{tree:T,ids});
+    else if(act==='editTop')showAdd(T.dialog,{tree:T,ids},top,()=>{$(T.field).value=top.name});
+    else if(act==='editProject')showAdd('#projectDlg',{tree:T,ids},pr,()=>{$('#pName').value=pr.name;$('#pDesc').value=pr.description||''});
+    else if(act==='editTask')showAdd('#gtaskDlg',{tree:T,ids},t,()=>{$('#tName').value=t.title;$('#tDesc').value=t.description||''});
+    else if(act==='editNote'){const n=byId(t[T.notes],ids.note);showAdd(T.noteDialog,{tree:T,ids},n,()=>{if(T.note==='material'){$('#mName').value=n.name;$('#mAmount').value=n.amount||''}else $('#cText').value=n.text})}
     else if(act==='delTop')removeEntry(T,()=>T.items(),top,`${cap(T.noun)} removed`,top.projects.length&&`Remove "${top.name}" and its ${top.projects.length} project(s), including their tasks?`);
     else if(act==='delProject')removeEntry(T,()=>T.top(ids)?.projects,pr,'Project removed',pr.tasks.length&&`Remove "${pr.name}" and its ${pr.tasks.length} task(s)?`);
     else if(act==='delTask')removeEntry(T,()=>T.project(ids)?.tasks,t,'Task removed',t[T.notes].length&&`Remove "${t.title}" and its ${t[T.notes].length} ${T.note}(s)?`);
     else if(act==='delNote')removeEntry(T,()=>T.task(ids)?.[T.notes],byId(t[T.notes],ids.note),`${cap(T.note)} removed`);
   };
 }
+
+/* ---------- Programming ---------- */
+const SECTIONS={tasks:'Tasks',bugs:'Bugs / debugging',ideas:'Ideas'};
+const shortDate=ts=>{const d=new Date(ts);return d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})};
+const statusSelect=(list,x)=>`<select class="status" data-s="${x.status}" aria-label="Status for ${esc(x.title)}">${Object.entries(list).map(([k,v])=>`<option value="${k}" ${k===x.status?'selected':''}>${v}</option>`).join('')}</select>`;
+function codeItemHTML(sec,x){
+  if(sec==='ideas')return`<li class="gtask" data-citem="${esc(x.id)}"><div class="gtop"><div><strong class="itext">${esc(x.text)}</strong></div>${editHTML('cedit','idea',x.text.slice(0,40))}${removeHTML('cdel','idea',x.text.slice(0,40))}</div></li>`;
+  const bug=sec==='bugs', done=isDone(x), what=bug?'bug':'task';
+  return`<li class="gtask ${done?'done':''}" data-citem="${esc(x.id)}"><div class="gtop"><div><strong>${esc(x.title)}</strong>${x.description?`<p>${esc(x.description)}</p>`:''}</div>${done?CHECK:''}${editHTML('cedit',what,x.title)}${removeHTML('cdel',what,x.title)}</div>
+    ${bug&&x.notes.length?`<ul class="comments" aria-label="Notes">${x.notes.map(n=>`<li data-cnote="${esc(n.id)}"><span class="ctext">${esc(n.text)}</span>${editHTML('cnedit','note',n.text.slice(0,40))}${removeHTML('cndel','note',n.text.slice(0,40))}</li>`).join('')}</ul>`:''}
+    <div class="gfoot">${statusSelect(bug?BSTATUS:STATUS,x)}${bug?`<button type="button" data-act="cnadd" aria-label="Add note to ${esc(x.title)}">+</button>`:''}</div></li>`;
+}
+function codeSectionHTML(p,sec){
+  const on=codeOpen.section===sec, list=p[sec], left=sec==='ideas'?list.length:list.filter(x=>!isDone(x)).length;
+  return`<section class="klass proj ${on?'on':''}" data-csec="${sec}"><div class="krow">
+    <button type="button" class="gname" data-act="csec" aria-expanded="${on}">${SECTIONS[sec]}</button>
+    ${toggleHTML('csec',on,SECTIONS[sec],p.name,left)}</div>
+    ${on?`<div class="kpanel"><ul>${doneLast(list).map(x=>codeItemHTML(sec,x)).join('')}</ul><button type="button" class="addTask" data-act="cadd">+ Add ${sec==='tasks'?'task':sec==='bugs'?'bug':'idea'}</button></div>`:''}</section>`;
+}
+function codeProjectHTML(p){
+  const on=codeOpen.project===p.id, left=p.tasks.filter(x=>!isDone(x)).length+p.bugs.filter(x=>!isDone(x)).length;
+  return`<section class="klass ${on?'on':''}" data-cproject="${esc(p.id)}"><div class="krow">
+    <button type="button" class="gname" data-act="ctoggle" aria-expanded="${on}">${esc(p.name)}<small class="ptype">${CTYPES[p.type]}</small>${p.description?`<small>${esc(p.description)}</small>`:''}</button>
+    ${toggleHTML('ctoggle',on,'sections',p.name,left)}${editHTML('cpedit','project',p.name)}${removeHTML('cpdel','project',p.name)}</div>
+    ${on?`<div class="kpanel"><div class="leftoff"><div class="lohead"><label class="label" for="leftOff">Where I left off</label><span class="lodate">${p.leftOffAt?'Updated '+shortDate(p.leftOffAt):''}</span></div>
+      <textarea id="leftOff" data-leftoff rows="3" maxlength="4000" placeholder="Where did you stop? What comes next?">${esc(p.leftOff)}</textarea></div>
+      ${Object.keys(SECTIONS).map(sec=>codeSectionHTML(p,sec)).join('')}</div>`:''}</section>`;
+}
+function renderCode(){
+  const cur=byId(state.codeProjects,codeOpen.project);
+  if(!cur)codeOpen.project=codeOpen.section=null;
+  $('#codeList').innerHTML=(cur?[cur]:state.codeProjects).map(codeProjectHTML).join('');
+  $('#addCodeBtn').hidden=!!cur;
+}
+/* One dialog serves every Programming add and edit. */
+let entryDone=null;
+function openEntry(o){
+  $('#entryH').textContent=o.title;$('#eSave').textContent=o.save||'Save';
+  for(const [id,on] of [['eNameF',o.name],['eTypeF',o.type],['eDescF',o.desc],['eTextF',o.text]])$('#'+id).hidden=!on;
+  if(o.name){$('#eNameL').textContent=o.name.label;$('#eName').value=o.name.value||''}
+  if(o.type){$('#eType').innerHTML=Object.entries(CTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('#eType').value=o.type.value||'game'}
+  if(o.desc)$('#eDesc').value=o.desc.value||'';
+  if(o.text){$('#eTextL').textContent=o.text.label;$('#eText').value=o.text.value||''}
+  $('#eName').required=!!o.name;$('#eText').required=!o.name;
+  entryDone=o.done;$('#entryDlg').showModal();
+  const main=o.name?$('#eName'):$('#eText');main.focus();main.select?.();
+}
+$('#entryForm').onsubmit=e=>{
+  e.preventDefault();
+  const main=$('#eName').required?$('#eName'):$('#eText');
+  if(!main.value.trim()){main.value='';main.reportValidity();return}
+  const done=entryDone;$('#entryDlg').close();
+  done({name:$('#eName').value.trim(),type:$('#eType').value,desc:$('#eDesc').value.trim(),text:$('#eText').value.trim()});
+};
+const commit=()=>{save();renderCode()};
+async function removeCode(getList,item,message,warning){
+  if(warning&&!await ask(warning,'Remove'))return;
+  const list=getList(), i=list?list.indexOf(item):-1;if(i<0)return;
+  list.splice(i,1);commit();
+  toast(message,()=>getList()?.splice(i,0,item),REMOVAL);
+}
+$('#addCodeBtn').onclick=()=>openEntry({title:'Add project',save:'Add project',name:{label:'Project name'},type:{value:'game'},desc:{},
+  done:v=>{state.codeProjects.push({id:uid(),name:v.name,type:v.type,description:v.desc,leftOff:'',leftOffAt:0,tasks:[],bugs:[],ideas:[]});commit();navigator.storage?.persist?.().catch(()=>{})}});
+$('#codeList').addEventListener('input',e=>{
+  if(!e.target.matches('[data-leftoff]'))return;
+  const p=byId(state.codeProjects,e.target.closest('[data-cproject]').dataset.cproject);if(!p)return;
+  p.leftOff=e.target.value;p.leftOffAt=Date.now();save();
+  e.target.closest('.leftoff').querySelector('.lodate').textContent='Updated '+shortDate(p.leftOffAt);
+});
+$('#codeList').addEventListener('change',e=>{
+  if(!e.target.matches('select.status'))return;
+  const ctx=codeCtx(e.target);if(!ctx.x)return;
+  const li=e.target.closest('.gtask'), oldTop=li.getBoundingClientRect().top, id=ctx.x.id;
+  ctx.x.status=e.target.value;commit(); /* finished items move to the bottom */
+  const now=$(`#codeList [data-citem="${CSS.escape(id)}"]`);
+  if(now){now.querySelector('select.status').focus({preventScroll:true});slideFrom(now,oldTop)}
+});
+function codeCtx(el){
+  const at=k=>el.closest(`[data-${k}]`)?.dataset[k];
+  const p=byId(state.codeProjects,at('cproject')), sec=at('csec'), x=p&&sec?byId(p[sec],at('citem')):null;
+  return{p,sec,x,note:x&&x.notes?byId(x.notes,at('cnote')):null};
+}
+$('#codeList').onclick=e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const act=b.dataset.act, {p,sec,x,note}=codeCtx(b);if(!p)return;
+  if(act==='ctoggle'){
+    const opening=codeOpen.project!==p.id, where=`[data-cproject="${CSS.escape(p.id)}"]`, control=b.className;
+    const neighbors=el=>[...el.parentElement.children,$('#addCodeBtn')].filter(n=>n!==el&&!n.hidden);
+    transition(async()=>{
+      const el=$(`#codeList ${where}`);
+      const end=opening?await fadeOut(neighbors(el)):await collapse(el.querySelector(':scope>.kpanel'));
+      const oldTop=el.getBoundingClientRect().top;
+      codeOpen={project:opening?p.id:null,section:null};
+      renderCode();end();
+      const now=$(`#codeList ${where}`);if(!now||tab!==CODE)return;
+      if(opening)scrollTo(0,0);else now.scrollIntoView({block:'nearest'});
+      now.querySelector(`.${control}`).focus({preventScroll:true});
+      slideFrom(now,oldTop);
+      await(opening?expand(now.querySelector(':scope>.kpanel')):fadeIn(neighbors(now)));
+    });
+  }else if(act==='csec'){
+    transition(async()=>{
+      const panel=s=>$(`#codeList [data-csec="${s}"] .kpanel`), next=codeOpen.section===sec?null:sec;
+      const end=codeOpen.section?await collapse(panel(codeOpen.section)):null;
+      codeOpen.section=next;renderCode();end?.();
+      const now=$(`#codeList [data-csec="${sec}"]`);
+      now.querySelector('.'+b.className.split(' ')[0]).focus({preventScroll:true});
+      if(next){await expand(panel(next));now.scrollIntoView({block:'nearest',behavior:lessMotion()?'auto':'smooth'})}
+    });
+  }else if(act==='cadd'){
+    if(sec==='ideas')openEntry({title:'Add idea',save:'Add idea',text:{label:'Idea'},done:v=>{p.ideas.push({id:uid(),text:v.text});commit()}});
+    else{const bug=sec==='bugs';openEntry({title:bug?'Add bug':'Add task',save:bug?'Add bug':'Add task',name:{label:bug?'Bug title':'Task title'},desc:{},
+      done:v=>{p[sec].push({id:uid(),title:v.name,description:v.desc,status:bug?'open':'todo',...(bug&&{notes:[]})});commit()}})}
+  }else if(act==='cedit'){
+    if(sec==='ideas')openEntry({title:'Edit idea',text:{label:'Idea',value:x.text},done:v=>{x.text=v.text;commit()}});
+    else{const bug=sec==='bugs';openEntry({title:bug?'Edit bug':'Edit task',name:{label:bug?'Bug title':'Task title',value:x.title},desc:{value:x.description},done:v=>{x.title=v.name;x.description=v.desc;commit()}})}
+  }else if(act==='cdel'){
+    const noun=sec==='ideas'?'Idea':sec==='bugs'?'Bug':'Task';
+    removeCode(()=>byId(state.codeProjects,p.id)?.[sec],x,`${noun} removed`,x.notes?.length&&`Remove "${x.title}" and its ${x.notes.length} note(s)?`);
+  }else if(act==='cnadd')openEntry({title:'Add note',save:'Add note',text:{label:'What you tried or found'},done:v=>{x.notes.push({id:uid(),text:v.text});commit()}});
+  else if(act==='cnedit')openEntry({title:'Edit note',text:{label:'What you tried or found',value:note.text},done:v=>{note.text=v.text;commit()}});
+  else if(act==='cndel')removeCode(()=>byId(p.bugs,x.id)?.notes,note,'Note removed');
+  else if(act==='cpedit')openEntry({title:'Edit project',name:{label:'Project name',value:p.name},type:{value:p.type},desc:{value:p.description},done:v=>{p.name=v.name;p.type=v.type;p.description=v.desc;commit()}});
+  else if(act==='cpdel'){
+    const n=p.tasks.length+p.bugs.length+p.ideas.length;
+    removeCode(()=>state.codeProjects,p,'Project removed',n&&`Remove "${p.name}" and its ${n} task(s), bug(s) and idea(s)?`);
+  }
+};
+
+/* ---------- Chores ----------
+   Everything is worked out from today's date whenever the list is drawn, so the list "resets"
+   by itself on the first look after midnight. */
+const WEEK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], WEEKFULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const dateOf=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const shiftDay=(s,n)=>{const d=dateOf(s);d.setDate(d.getDate()+n);return ymdOf(d)};
+const onDay=(c,s)=>c.repeat==='daily'||(c.repeat==='weekly'&&c.days.includes(dateOf(s).getDay()))||(c.repeat==='once'&&c.date===s);
+const lastDone=c=>c.done.length?c.done[c.done.length-1]:'';
+function prevDay(c,t){
+  if(c.repeat==='daily')return shiftDay(t,-1);
+  if(c.repeat==='weekly')for(let i=1;i<=7;i++){const s=shiftDay(t,-i);if(onDay(c,s))return s}
+  return null;
+}
+/* show: on today's list; missed: an earlier occurrence was never checked off */
+function choreState(c,t){
+  const done=c.done.includes(t);
+  if(c.repeat==='once'){
+    const missed=!done&&c.date<t&&!c.done.length;
+    return{done,missed,show:done||c.date===t||missed};
+  }
+  const prev=prevDay(c,t), missed=!done&&prev!==null&&c.since<=prev&&lastDone(c)<prev;
+  return{done,missed,show:done||onDay(c,t)||missed};
+}
+const scheduleText=c=>c.repeat==='daily'||(c.repeat==='weekly'&&c.days.length===7)?'Every day':c.repeat==='weekly'?c.days.map(n=>WEEK[n]).join(', '):'Once · '+dateOf(c.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+const niceDay=s=>dateOf(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+let choreDay='', choresOpen=false;
+function renderChores(){
+  const t=today(), tomorrow=shiftDay(t,1);choreDay=t;
+  const rows=state.chores.map(c=>({c,...choreState(c,t)})).filter(r=>r.show);
+  const order=[...rows.filter(r=>!r.done&&!r.missed),...rows.filter(r=>r.missed),...rows.filter(r=>r.done)];
+  const n=rows.filter(r=>r.done).length, total=order.length;
+  $('#choreDate').textContent=niceDay(t);$('#choreTomorrowDate').textContent=niceDay(tomorrow);
+  $('#choreCount').textContent=total?`${n} / ${total}`:'';
+  const bar=$('#choreBar');bar.setAttribute('aria-valuemax',total);bar.setAttribute('aria-valuenow',n);bar.firstElementChild.style.width=(total?n/total*100:0)+'%';
+  $('#choreToday').innerHTML=total?order.map(r=>`<li class="chore ${r.done?'done':r.missed?'missed':''}" data-chore="${esc(r.c.id)}"><label><input type="checkbox" ${r.done?'checked':''}><span class="cbox" aria-hidden="true">✓</span><span class="cname">${esc(r.c.name)}${r.missed?'<small>Missed</small>':''}</span></label></li>`).join(''):'<li class="empty">Nothing today.</li>';
+  const next=state.chores.filter(c=>onDay(c,tomorrow));
+  $('#choreTomorrow').innerHTML=next.length?next.map(c=>`<li>${esc(c.name)}</li>`).join(''):'<li class="empty">Nothing planned.</li>';
+  const all=$('#choreAll');
+  all.innerHTML=state.chores.length?`<ul>${state.chores.map(c=>`<li data-chore="${esc(c.id)}"><span class="cinfo">${esc(c.name)}<small>${scheduleText(c)}</small></span>${editHTML('chedit','chore',c.name)}${removeHTML('chdel','chore',c.name)}</li>`).join('')}</ul>`:'<p class="cdate">No chores yet.</p>';
+  all.hidden=!choresOpen;
+  $('#allChores').classList.toggle('on',choresOpen);
+  $('#allChoresBtn').setAttribute('aria-expanded',choresOpen);$('#allChoresArrow').textContent=state.chores.length+' '+(choresOpen?'▲':'▼');
+}
+/* Check off: the row slides to its new place. */
+$('#choreToday').addEventListener('change',e=>{
+  const li=e.target.closest('.chore'), c=byId(state.chores,li.dataset.chore);if(!c)return;
+  const t=today(), oldTop=li.getBoundingClientRect().top, id=c.id;
+  c.done=e.target.checked?[...new Set([...c.done,t])].sort().slice(-30):c.done.filter(x=>x!==t);
+  save();renderChores();
+  const now=$(`#choreToday [data-chore="${CSS.escape(id)}"]`);
+  if(now){now.querySelector('input').focus({preventScroll:true});slideFrom(now,oldTop)}
+});
+$('#allChoresBtn').onclick=()=>transition(async()=>{
+  const panel=$('#choreAll');
+  if(!choresOpen){choresOpen=true;renderChores();await expand(panel)}
+  else{const end=await collapse(panel);choresOpen=false;renderChores();end()}
+});
+/* Add / edit dialog */
+let choreEditing=null, choreDays=new Set();
+const paintDays=()=>{$('#chDays').innerHTML=WEEK.map((w,i)=>`<button type="button" data-d="${i}" aria-pressed="${choreDays.has(i)}" aria-label="${WEEKFULL[i]}">${w[0]}</button>`).join('')};
+const showRepeat=()=>{const r=$('#chRepeat').value;$('#chDaysF').hidden=r!=='weekly';$('#chDateF').hidden=r!=='once'};
+function openChore(c){
+  choreEditing=c||null;
+  $('#choreH').textContent=c?'Edit chore':'Add chore';$('#chSave').textContent=c?'Save':'Add chore';
+  $('#chName').value=c?c.name:'';$('#chRepeat').value=c?c.repeat:'daily';
+  choreDays=new Set(c?c.days:[]);$('#chDate').value=c&&c.date?c.date:today();$('#chErr').hidden=true;
+  paintDays();showRepeat();$('#choreDlg').showModal();$('#chName').focus();
+}
+$('#chRepeat').onchange=showRepeat;
+$('#chDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.d);choreDays.has(i)?choreDays.delete(i):choreDays.add(i);b.setAttribute('aria-pressed',choreDays.has(i))};
+$('#choreForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#chName').value.trim(), repeat=$('#chRepeat').value, err=m=>{$('#chErr').textContent=m;$('#chErr').hidden=false};
+  if(!name){$('#chName').value='';return err('Give the chore a name.')}
+  if(repeat==='weekly'&&!choreDays.size)return err('Pick at least one day.');
+  if(repeat==='once'&&!$('#chDate').value)return err('Pick a date.');
+  const data={name,repeat,days:repeat==='weekly'?[...choreDays].sort():[],date:repeat==='once'?$('#chDate').value:''};
+  if(choreEditing)Object.assign(choreEditing,data);
+  else state.chores.push({id:uid(),...data,since:today(),done:[]});
+  save();$('#choreDlg').close();renderChores();
+};
+$('#addChoreBtn').onclick=()=>openChore();
+$('#choreAll').onclick=e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const c=byId(state.chores,b.closest('[data-chore]').dataset.chore);if(!c)return;
+  if(b.dataset.act==='chedit')openChore(c);
+  else{
+    const i=state.chores.indexOf(c);state.chores.splice(i,1);save();renderChores();
+    toast('Chore removed',()=>{if(!byId(state.chores,c.id))state.chores.splice(i,0,c)},REMOVAL);
+  }
+};
+/* The list changes at midnight: check when the app is opened again and once a minute while it is open. */
+const choreClock=()=>{if(today()!==choreDay&&!$('#choreDlg').open)renderChores()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)choreClock()});
+setInterval(choreClock,60000);
 
 /* ---------- Task editor ---------- */
 const showClassField=()=>{
@@ -967,7 +1378,7 @@ $('#fCat').addEventListener('change',showClassField);
 function openTask(t){
   editing=t?t.id:null;
   $('#taskH').textContent=t?'Edit task':'New task';
-  $('#fCat').innerHTML=state.categories.filter(c=>![WORKOUTS,GAMES,WRITING].includes(c.id)).map(c=>`<option value="${esc(c.id)}">${esc(label(c))}</option>`).join('');
+  $('#fCat').innerHTML=state.categories.filter(c=>![WORKOUTS,GAMES,WRITING,CODE,CHORES].includes(c.id)&&(!tabPref.hidden.includes(c.id)||(t&&t.category===c.id))).map(c=>`<option value="${esc(c.id)}">${esc(label(c))}</option>`).join('');
   $('#fStatus').innerHTML=Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('#fTitle').value=t?t.title:'';
   $('#fCat').value=t?t.category:tab;
@@ -1086,6 +1497,18 @@ addEventListener('resize',growNames);
 
 /* ---------- Backup ---------- */
 let incoming=null;
+/* Colors and tab layout travel with a backup, though they are stored apart from the entries. */
+const currentSettings=()=>({colors:{...colors},tabs:{order:orderedTabs().map(c=>c.id),hidden:[...tabPref.hidden]}});
+function readSettings(d){
+  const out={}, s=d&&typeof d.settings==='object'&&d.settings;if(!s)return out;
+  const c=s.colors;if(c&&Object.hasOwn(BACKGROUNDS,c.bg)&&Object.hasOwn(ACCENTS,c.accent))out.colors={bg:c.bg,accent:c.accent};
+  const t=s.tabs;if(t&&Array.isArray(t.order)&&Array.isArray(t.hidden)){const ids=a=>[...new Set(a.filter(x=>typeof x==='string'))];out.tabs={order:ids(t.order),hidden:ids(t.hidden)}}
+  return out;
+}
+function applySettings(o){
+  if(o.colors){colors=o.colors;store.set(THEME,JSON.stringify(colors));applyTheme()}
+  if(o.tabs){tabPref=o.tabs;saveTabPref()}
+}
 function showBackup(){
   const last=Number(store.get(META));
   $('#backupInfo').textContent=`${state.tasks.length} task(s), ${state.runs.length} run(s), ${state.lifts.length} exercise(s), ${state.games.length} game(s) and ${state.worlds.length} world(s) on this device. `+(last?'Last save started '+new Date(last).toLocaleString()+'.':'No backup file saved yet.')+' Keep a copy somewhere outside this browser, such as a cloud drive.';
@@ -1102,7 +1525,7 @@ function download(file){
 }
 $('#exportBtn').onclick=async()=>{
   flush();
-  const json=JSON.stringify({app:'organizer',exported:new Date().toISOString(),...state},null,2);
+  const json=JSON.stringify({app:'organizer',exported:new Date().toISOString(),...state,settings:currentSettings()},null,2);
   const file=new File([json],`organizer-backup-${today()}.json`,{type:'application/json'});
   /* Phones: the share sheet offers "Save to Files". Desktop or unsupported: normal download. */
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
@@ -1117,18 +1540,20 @@ $('#file').onchange=async e=>{
   try{
     let data;
     try{data=JSON.parse(await file.text())}catch{throw new Error('The file is not valid JSON.')}
-    incoming=normalize(data);
+    incoming=normalize(data);incomingSettings=readSettings(data);
   }catch(err){ask('Load failed. Nothing was changed.\n\n'+err.message,'OK',true);return}
   $('#importInfo').textContent=`"${file.name}" has ${incoming.tasks.length} task(s), ${incoming.runs.length} run(s), ${incoming.lifts.length} exercise(s), ${incoming.games.length} game(s), ${incoming.worlds.length} world(s) and ${incoming.categories.length} categories. You currently have ${state.tasks.length} task(s), ${state.runs.length} run(s), ${state.lifts.length} exercise(s), ${state.games.length} game(s) and ${state.worlds.length} world(s).`;
   $('#backupDlg').close();$('#importDlg').showModal();
 };
-async function applyImport(next,msg){
+let incomingSettings={};
+async function applyImport(next,msg,settings={}){
   flush();
-  if(!store.set(SAFETY,JSON.stringify(state))&&!await ask('A safety copy of your current data could not be saved. Continue anyway?','Continue'))return false;
-  state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=state.categories[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
+  if(!store.set(SAFETY,JSON.stringify({...state,settings:currentSettings()}))&&!await ask('A safety copy of your current data could not be saved. Continue anyway?','Continue'))return false;
+  applySettings(settings);codeOpen={project:null,section:null};
+  state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=shownTabs()[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
   warn('');save();$('#importDlg').close();closeSettings();render();toast(msg);
 }
-$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds and categories with the backup?','Replace'))applyImport(incoming,'Backup restored')};
+$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, chores, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
 $('#mergeBtn').onclick=()=>{
   const next=structuredCopy(state);
   for(const c of incoming.categories)if(!next.categories.some(x=>x.id===c.id))next.categories.push(c);
@@ -1150,13 +1575,26 @@ $('#mergeBtn').onclick=()=>{
   }};
   mergeInto(next.games,structuredCopy(incoming.games),['projects','tasks','materials']);
   mergeInto(next.worlds,structuredCopy(incoming.worlds),['projects','tasks','comments']);
+  for(const p of structuredCopy(incoming.codeProjects)){
+    const mine=next.codeProjects.find(x=>x.id===p.id);
+    if(!mine){next.codeProjects.push(p);continue}
+    const add=(a,b)=>{for(const x of b)if(!a.some(y=>y.id===x.id))a.push(x)};
+    add(mine.tasks,p.tasks);add(mine.ideas,p.ideas);
+    for(const b of p.bugs){const m=mine.bugs.find(y=>y.id===b.id);if(!m)mine.bugs.push(b);else add(m.notes,b.notes)}
+    if(p.leftOffAt>mine.leftOffAt){mine.leftOff=p.leftOff;mine.leftOffAt=p.leftOffAt}
+  }
+  for(const c of structuredCopy(incoming.chores)){
+    const mine=next.chores.find(x=>x.id===c.id);
+    if(!mine)next.chores.push(c);else mine.done=[...new Set([...mine.done,...c.done])].sort().slice(-30);
+  }
   applyImport(normalize(next),'Backup merged');
 };
 $('#restoreBtn').onclick=async()=>{
   if(!await ask('Go back to the data from just before your last load? Your current data becomes the new safety copy.','Restore'))return;
   let earlier;
-  try{earlier=normalize(JSON.parse(store.get(SAFETY)))}catch{ask('The safety copy could not be read.','OK',true);return}
-  await applyImport(earlier,'Earlier data restored');$('#backupDlg').close();
+  let earlierSettings={};
+  try{const raw=JSON.parse(store.get(SAFETY));earlier=normalize(raw);earlierSettings=readSettings(raw)}catch{ask('The safety copy could not be read.','OK',true);return}
+  await applyImport(earlier,'Earlier data restored',earlierSettings);$('#backupDlg').close();
 };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
