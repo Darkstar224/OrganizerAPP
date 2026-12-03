@@ -55,6 +55,11 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .run strong{display:block}
 .run span{font-size:14px;color:var(--dim)}
 .day>button{width:100%}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dayhead h2{margin:0;flex:1}
+.dayhead .icon{width:40px}
+.addday{width:100%;margin-top:10px}
+#lifting .krow .edit,#lifting .krow .icon{width:40px}
 .day ul:last-child{margin-bottom:0}
 .dayadd{display:flex;gap:8px}
 .dayadd button{flex:1;padding:0 8px}
@@ -109,6 +114,11 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .krow .gname .ptype{color:var(--redtext);font-weight:650;margin-top:2px}
 .gtop .itext{font-weight:400;white-space:pre-wrap}
 .leftoff{margin-bottom:10px}
+.xpbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.xpbar div{padding:10px 6px;text-align:center;border-left:1px solid var(--line)}
+.xpbar div:first-child{border-left:0}
+.xpbar b{display:block;font-size:22px;line-height:1.2;color:var(--redtext)}
+.xpbar span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:start}
 .ccol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
 .ccol h2{margin:0;font-size:17px}
@@ -213,10 +223,19 @@ dialog h2{margin:0 0 14px;font-size:19px}
 .sethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
 .sethead h2{margin:0}
 .sethead .icon{width:48px;color:var(--text);font-size:22px}
-#settingsDlg>button,#schemes,#tabsPanel{width:100%}
-#schemeBtn,#tabsBtn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#settingsDlg>button,#schemes,#tabsPanel,#achPanel{width:100%}
+#schemeBtn,#tabsBtn,#achBtn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #settingsDlg .setbtn{background:var(--bg);color:var(--text);border:2px solid var(--red)}
-#schemes,#tabsPanel{margin-bottom:14px;flex:none}
+#schemes,#tabsPanel,#achPanel{margin-bottom:14px;flex:none}
+#achPanel h3{margin:6px 2px 10px;font-size:15px;color:var(--dim);font-weight:650}
+.achgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-bottom:14px}
+.ach{text-align:center}
+.achbox{width:100%;max-width:92px;aspect-ratio:1;margin:0 auto 6px;border-radius:20px;background:#000;border:2px solid var(--line)}
+.ach.on .achbox{background:linear-gradient(145deg,#ffe066,#f5a300);border-color:#ffd54a;box-shadow:0 0 14px rgba(255,200,40,.55);display:grid;place-items:center;font-size:34px;color:#5a3a00}
+.ach.on .achbox::after{content:'★'}
+.achname{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.ach:not(.on) .achname{color:var(--dim)}
+.achnone{margin:0 2px 14px;font-size:14px;color:var(--dim)}
 #tabsPanel .hint{margin:2px 2px 10px;font-size:14px;color:var(--dim)}
 #tabRows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #tabRows li{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px}
@@ -233,12 +252,17 @@ dialog h2{margin:0 0 14px;font-size:19px}
 /* full-screen overlay, room left to add more later */
 #settingsDlg[open]{display:flex;flex-direction:column;width:100%;max-width:640px;height:100%;max-height:100%;border-radius:0;padding-top:calc(12px + env(safe-area-inset-top))}
 #settingsDlg>button{flex:none}
-#toast{position:fixed;z-index:7;top:calc(14px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);color:var(--text);border:2px solid var(--red);border-radius:14px;padding:7px 7px 7px 16px;font-weight:600}
+#toast{position:fixed;z-index:7;top:calc(14px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pop);color:var(--poptext);border:2px solid var(--popbtn);border-radius:14px;padding:7px 4px 7px 16px;font-weight:600}
 #toast[hidden]{display:none}
 #toast.out{opacity:0;transition:opacity 1.5s linear}
 #toast button{min-height:44px}
+#toast .undo{background:var(--popbtn);border-color:var(--popbtn);color:var(--popon)}
+#toast .undo:not([hidden])+.tclose{margin-left:-4px}
+#toast .tclose{flex:none;width:44px;padding:0;background:none;border:0;color:var(--poptext);font-size:18px}
+#toast span{flex:1;min-width:0}
+#toast.out.fast{transition-duration:.18s}
 #warn{margin-top:10px;padding:12px;border-radius:12px;background:var(--tint);border:1px solid var(--red);color:var(--text)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#toast.out{transition:opacity 1.5s linear!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#toast.out{transition:opacity 1.5s linear!important}#toast.out.fast{transition-duration:.18s!important}}
 </style>
 </head>
 <body>
@@ -260,10 +284,15 @@ dialog h2{margin:0 0 14px;font-size:19px}
     <button type="button" id="addGameBtn">+ Add game</button>
   </div>
   <div id="chores" hidden>
+    <div class="xpbar" aria-label="Experience">
+      <div><b id="xpTotal">0</b><span>Total XP</span></div>
+      <div><b id="xpStreak">0</b><span>Day streak</span></div>
+      <div><b id="xpWin">+10</b><span>XP for a win today</span></div>
+    </div>
     <div class="cols">
       <section class="ccol" aria-labelledby="todayH">
         <h2 id="todayH">Today</h2><p class="cdate" id="choreDate"></p>
-        <div class="cprog"><div class="cbar" id="choreBar" role="progressbar" aria-label="Chores done today" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i></i></div><span class="ccount" id="choreCount"></span></div>
+        <div class="cprog"><div class="cbar" id="choreBar" role="progressbar" aria-label="Tasks done today" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i></i></div><span class="ccount" id="choreCount"></span></div>
         <ul id="choreToday"></ul>
       </section>
       <section class="ccol" aria-labelledby="tomorrowH">
@@ -271,10 +300,10 @@ dialog h2{margin:0 0 14px;font-size:19px}
         <ul id="choreTomorrow"></ul>
       </section>
     </div>
-    <button type="button" id="addChoreBtn">+ Add chore</button>
+    <button type="button" id="addChoreBtn">+ Add task</button>
     <section class="klass" id="allChores"><div class="krow">
-      <button type="button" class="gname" id="allChoresBtn" aria-expanded="false">All chores</button>
-      <button type="button" class="kopen" id="allChoresArrow" aria-label="Show all chores" tabindex="-1"></button></div>
+      <button type="button" class="gname" id="allChoresBtn" aria-expanded="false">All tasks</button>
+      <button type="button" class="kopen" id="allChoresArrow" aria-label="Show all tasks" tabindex="-1"></button></div>
       <div class="kpanel" id="choreAll" hidden></div></section>
   </div>
   <div id="code" hidden>
@@ -293,7 +322,7 @@ dialog h2{margin:0 0 14px;font-size:19px}
   </div>
 </main>
 <div class="dock"><div class="wrap"><button class="primary" id="addBtn">+ Add</button></div></div>
-<div id="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+<div id="toast" role="status" hidden><span></span><button type="button" class="undo" hidden>Undo</button><button type="button" class="tclose" aria-label="Close message">✕</button></div>
 
 <dialog id="taskDlg" aria-labelledby="taskH">
   <form id="taskForm">
@@ -390,13 +419,13 @@ dialog h2{margin:0 0 14px;font-size:19px}
 
 <dialog id="choreDlg" aria-labelledby="choreH">
   <form id="choreForm">
-    <h2 id="choreH">Add chore</h2>
-    <div class="field"><label class="label" for="chName">Chore</label><input id="chName" maxlength="100" autocomplete="off" enterkeyhint="done"></div>
+    <h2 id="choreH">Add task</h2>
+    <div class="field"><label class="label" for="chName">Task</label><input id="chName" maxlength="100" autocomplete="off" enterkeyhint="done"></div>
     <div class="field"><label class="label" for="chRepeat">Repeats</label><select id="chRepeat"><option value="daily">Every day</option><option value="weekly">Certain days of the week</option><option value="once">Just once</option></select></div>
     <div class="field" id="chDaysF" hidden><span class="label" id="chDaysL">Days</span><div class="wdays" id="chDays" role="group" aria-labelledby="chDaysL"></div></div>
     <div class="field" id="chDateF" hidden><label class="label" for="chDate">Date</label><input id="chDate" type="date"></div>
     <p id="chErr" class="cerr" role="alert" hidden></p>
-    <div class="row"><button type="button" data-close>Cancel</button><button class="primary" id="chSave">Add chore</button></div>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="primary" id="chSave">Add task</button></div>
   </form>
 </dialog>
 
@@ -419,6 +448,8 @@ dialog h2{margin:0 0 14px;font-size:19px}
     <h3 id="acH">Secondary</h3><div class="swatches" id="acSwatches" role="group" aria-labelledby="acH"></div>
   </div>
   <button type="button" class="setbtn" id="tabsBtn" aria-expanded="false" aria-controls="tabsPanel"><span>Tab arrangement</span><span aria-hidden="true">▼</span></button>
+  <button type="button" class="setbtn" id="achBtn" aria-expanded="false" aria-controls="achPanel"><span>Achievements</span><span aria-hidden="true">▼</span></button>
+  <div id="achPanel" hidden></div>
   <div id="tabsPanel" hidden><p class="hint">Use the arrows to reorder. Hidden tabs keep all their data.</p><ul id="tabRows"></ul></div>
   <button type="button" id="backupBtn" aria-haspopup="dialog">Backup</button>
 </dialog>
@@ -461,30 +492,34 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 /* Runs are stored under the original weekday keys so saved data and backups keep working; the screen shows numbers. */
-const dayName=day=>'Day '+(DAYS.indexOf(day)+1);
+const dayName=day=>'Day '+(state.runDays.indexOf(day)+1); /* numbered by position, so removing a day renumbers the rest */
+const liftDayName=id=>(state.liftDays.find(d=>d.id===id)||{name:'Day'}).name;
 const SPLIT={push:'Push',pull:'Pull',legs:'Legs',rest:'Rest'};
 const LIFT_FIELDS={sets:'Sets',reps:'Reps',weight:'Weight',progress:'Progress'};
 const HOMEWORK='homework', CLASSES=[1,2,3,4,5,6,7]; /* class 0 means Unassigned */
 const blankCourses=()=>CLASSES.map(()=>({name:'',updated:0}));
-const CHORES='chores', ymdOf=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); /* a chore list, by day */
+function dayBefore(){const d=new Date();d.setDate(d.getDate()-1);return ymdOf(d)}
+/* Achievements: `secret` ones show "???" until earned. Earned ones are remembered with the day they were earned. */
+const ACHIEVEMENTS=[10,25,50,75,100,150,200].map(n=>({id:'streak'+n,title:n+' Day Streak',streak:n,secret:false}));
+const CHORES='chores', ymdOf=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); /* the Tasks tab: a daily task list (stored as `chores`) */
 const CODE='code', CTYPES={game:'Game',app:'App',model:'3D model',script:'Script',other:'Other'}, BSTATUS={open:'Open',fixed:'Fixed'};
 const GAMES='games', WRITING='writing'; /* these tabs list games or worlds, then projects and tasks */
 const WSTATUS={todo:'To Do',drafting:'Drafting',editing:'Editing',finished:'Finished'};
 const UNITS={min:'min',mi:'mi',km:'km'};
-const validRun=r=>DAYS.includes(r.day)&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
-const defaults=()=>({version:10,chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Chores']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
+const validRun=r=>typeof r.day==='string'&&r.day.length>0&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
+const defaults=()=>({version:13,runDays:[...DAYS],liftDays:Object.entries(SPLIT).map(([id,name])=>({id,name})),achievements:{},xp:{total:0,streak:0,settled:dayBefore()},chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Tasks']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
 
 /* Validate and clean anything from storage or an imported file. Throws if unusable. */
 function normalize(d){
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(!obj(d)||!Array.isArray(d.tasks)||!Array.isArray(d.categories))throw new Error('This is not an Organizer backup.');
-  if(d.version>10)throw new Error('This backup is from a newer version of the app.');
+  if(d.version>13)throw new Error('This backup is from a newer version of the app.');
   const str=(v,f='')=>typeof v==='string'?v:f;
   const unique=()=>{const seen=new Set();return v=>{let id=str(v)||uid();while(seen.has(id))id=uid();seen.add(id);return id}};
   const cid=unique(), tid=unique();
-  const categories=d.categories.filter(obj).map(c=>({id:cid(c.id),name:str(c.name).trim()||'Untitled',emoji:str(c.emoji)}));
+  const categories=d.categories.filter(obj).map(c=>{const id=cid(c.id);return{id,name:id===CHORES?'Tasks':str(c.name).trim()||'Untitled',emoji:str(c.emoji)}}); /* this tab's name is fixed */
   if(!categories.length)categories.push(...defaults().categories);
-  if(!categories.some(c=>c.id===CHORES))categories.push({id:CHORES,name:'Chores',emoji:''}); /* tab added after older saves */
+  if(!categories.some(c=>c.id===CHORES))categories.push({id:CHORES,name:'Tasks',emoji:''}); /* tab added after older saves */
   const tasks=d.tasks.map(t=>{
     if(!obj(t))throw new Error('The file contains a damaged task.');
     let category=str(t.category);
@@ -499,14 +534,20 @@ function normalize(d){
       checklist:(Array.isArray(t.checklist)?t.checklist:[]).filter(obj).map(i=>({id:item(i.id),text:str(i.text),done:i.done===true})),
       created:Number(t.created)||Date.now(),updated:Number(t.updated)||Date.now()};
   });
+  /* Workout days can be added and removed. Saves from before that have the original days. */
+  const dayId=unique();
+  const runDays=Array.isArray(d.runDays)?d.runDays.filter(x=>typeof x==='string'&&x&&x.length<=40).map(x=>dayId(x)):[...DAYS];
+  const liftDays=Array.isArray(d.liftDays)?d.liftDays.filter(obj).filter(x=>typeof x.id==='string'&&x.id&&x.id.length<=40).map(x=>({id:x.id,name:str(x.name).trim()||'Day'})):Object.entries(SPLIT).map(([id,name])=>({id,name}));
   const rid=unique();
   const runs=(Array.isArray(d.runs)?d.runs:[]).map(r=>{
     if(!obj(r)||!validRun(r))throw new Error('The file contains a damaged run.');
+    if(!runDays.includes(r.day))runDays.push(r.day);
     return{id:rid(r.id),day:r.day,title:str(r.title).trim(),length:r.length,unit:r.unit,bpmMin:r.bpmMin,bpmMax:r.bpmMax};
   });
   const lid=unique();
   const lifts=(Array.isArray(d.lifts)?d.lifts:[]).map(l=>{
-    if(!obj(l)||!Object.hasOwn(SPLIT,l.day))throw new Error('The file contains a damaged exercise.');
+    if(!obj(l)||typeof l.day!=='string'||!l.day)throw new Error('The file contains a damaged exercise.');
+    if(!liftDays.some(x=>x.id===l.day))liftDays.push({id:l.day,name:SPLIT[l.day]||'Day'});
     return{id:lid(l.id),day:l.day,name:str(l.name).trim()||'Untitled',...Object.fromEntries(Object.keys(LIFT_FIELDS).map(k=>[k,str(l[k])])),updated:Number(l.updated)||Date.now()};
   });
   const courses=blankCourses().map((blank,i)=>{
@@ -544,9 +585,14 @@ function normalize(d){
     return{name:named(c.name),repeat,days,date:ymd.test(c.date)?c.date:'',since:ymd.test(c.since)?c.since:ymdOf(new Date()),
       done:[...new Set((Array.isArray(c.done)?c.done:[]).filter(x=>ymd.test(x)))].sort().slice(-30)};
   });
+  /* XP: `settled` is the last day already judged a win or a loss. A save from before XP starts fresh from today. */
+  const xs=obj(d.xp)?d.xp:{};
+  const xp={total:Math.max(0,Math.floor(Number(xs.total))||0),streak:Math.max(0,Math.floor(Number(xs.streak))||0),settled:ymd.test(xs.settled)?xs.settled:dayBefore()};
+  const achievements={};
+  if(obj(d.achievements))for(const a of ACHIEVEMENTS)if(ymd.test(d.achievements[a.id]))achievements[a.id]=d.achievements[a.id];
   /* a day cannot be both a rest day and have runs */
-  const restDays=DAYS.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
-  return{version:10,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores};
+  const restDays=runDays.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
+  return{version:13,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores,xp,achievements,runDays,liftDays};
 }
 
 /* ---------- Storage ---------- */
@@ -713,13 +759,13 @@ function runHTML(r){
   return`<li class="run" data-run="${esc(r.id)}">${r.title?`<span class="run-title">${esc(r.title)}</span>`:''}<div><strong>${len}</strong><span>${bpm}</span></div><button type="button" class="icon" data-remove aria-label="Remove ${dayName(r.day)} run: ${r.title?esc(r.title)+', ':''}${len}, ${bpm}">✕</button></li>`;
 }
 function renderRuns(){
-  $('#running').innerHTML=DAYS.map(day=>{
+  $('#running').innerHTML=state.runDays.map(day=>{
     const runs=state.runs.filter(r=>r.day===day), rest=state.restDays.includes(day), name=dayName(day);
     const body=rest
       ?`<ul><li class="run"><span class="run-title">Rest day</span><button type="button" class="icon" data-unrest="${day}" aria-label="Remove rest day from ${name}">✕</button></li></ul>`
       :`<ul>${runs.map(runHTML).join('')}</ul><div class="dayadd"><button type="button" data-day="${day}" aria-label="Add run on ${name}">+ Add run</button>${runs.length?'':`<button type="button" class="rest" data-rest="${day}" aria-label="Make ${name} a rest day">+ Rest day</button>`}</div>`;
-    return`<div class="day"><h2>${name}</h2>${body}</div>`;
-  }).join('');
+    return`<div class="day"><div class="dayhead"><h2>${name}</h2><button type="button" class="icon" data-rmday="${esc(day)}" aria-label="Remove ${name}">✕</button></div>${body}</div>`;
+  }).join('')+'<button type="button" class="addday" data-addday="run">+ Add day</button>';
 }
 function liftHTML(l){
   const box=k=>`<label>${LIFT_FIELDS[k]}<input type="text" data-lift="${k}" value="${esc(l[k])}" maxlength="40" autocomplete="off" enterkeyhint="done"></label>`;
@@ -730,13 +776,13 @@ const growNames=()=>{if($('#lifting').offsetParent)document.querySelectorAll('.l
 let codeOpen={project:null,section:null}; /* Programming: which project and section are expanded */
 let openSplit=null; /* which lifting day is expanded; null = all closed */
 function renderLifts(){
-  $('#lifting').innerHTML=Object.entries(SPLIT).map(([day,name])=>{
+  $('#lifting').innerHTML=state.liftDays.map(({id:day,name})=>{
     const on=openSplit===day, lifts=state.lifts.filter(l=>l.day===day), count=lifts.length;
     return`<section class="klass ${on?'on':''}" data-splitday="${day}"><div class="krow">
-      <button type="button" class="gname" data-toggle="${day}" aria-expanded="${on}">${name}</button>
-      <button type="button" class="kopen" data-toggle="${day}" aria-expanded="${on}" aria-label="Show exercises for ${name}">${count?count+' ':''}${on?'▲':'▼'}</button></div>
-      ${on?`<div class="kpanel"><ul>${lifts.map(liftHTML).join('')}</ul><button type="button" data-split="${day}" aria-label="Add exercise to ${name}">+ Add exercise</button></div>`:''}</section>`;
-  }).join('');
+      <button type="button" class="gname" data-toggle="${day}" aria-expanded="${on}">${esc(name)}</button>
+      <button type="button" class="kopen" data-toggle="${day}" aria-expanded="${on}" aria-label="Show exercises for ${esc(name)}">${count?count+' ':''}${on?'▲':'▼'}</button>${editHTML('ldedit','day',name)}${removeHTML('lddel','day',name)}</div>
+      ${on?`<div class="kpanel"><ul>${lifts.map(liftHTML).join('')}</ul><button type="button" data-split="${day}" aria-label="Add exercise to ${esc(name)}">+ Add exercise</button></div>`:''}</section>`;
+  }).join('')+'<button type="button" class="addday" data-addday="lift">+ Add day</button>';
   growNames();
 }
 const unassigned=()=>state.tasks.filter(t=>t.category===HOMEWORK&&!t.cls);
@@ -797,14 +843,19 @@ const touch=t=>{t.updated=Date.now()};
 let toastTimer=0, pendingUndo=null;
 const FADE=1500, REMOVAL=2000+FADE; /* removal popups: 2s solid, then the fade. ms below is the total */
 function toast(msg,undo,ms=undo?7000:3500){
-  const el=$('#toast');clearTimeout(toastTimer);pendingUndo=undo||null;el.classList.remove('out');
-  el.firstElementChild.textContent=msg;el.lastElementChild.hidden=!undo;el.hidden=false;
+  const el=$('#toast');clearTimeout(toastTimer);pendingUndo=undo||null;el.classList.remove('out','fast');
+  el.querySelector('span').textContent=msg;el.querySelector('.undo').hidden=!undo;el.hidden=false;
   toastTimer=setTimeout(()=>{
     el.classList.add('out');
     toastTimer=setTimeout(()=>{el.hidden=true;pendingUndo=null},FADE);
   },ms-FADE);
 }
-$('#toast button').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render()}};
+$('#toast .undo').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render()}};
+/* The X closes it right away (a quick fade), and drops any Undo, as if it had timed out. */
+$('#toast .tclose').onclick=()=>{
+  const el=$('#toast');clearTimeout(toastTimer);pendingUndo=null;el.classList.add('out','fast');
+  toastTimer=setTimeout(()=>{el.hidden=true},180);
+};
 
 /* ---------- Events ---------- */
 $('#tabs').onclick=e=>{
@@ -942,6 +993,11 @@ function readable(color,toward,backs,min){
 const THEME=KEY+'.colors'; /* a per-device preference, kept apart from your entries */
 let colors={bg:'black',accent:'red'};
 try{const c=JSON.parse(store.get(THEME));if(Object.hasOwn(BACKGROUNDS,c.bg)&&Object.hasOwn(ACCENTS,c.accent))colors={bg:c.bg,accent:c.accent}}catch{}
+/* Popups use the opposite of the page: light on dark schemes, dark on light ones. */
+function popupColors(light,accent){
+  const pop=light?'#141414':'#f3f3f3', btn=readable(accent,light?'#ffffff':'#000000',[pop],3);
+  return{pop,poptext:light?'#ffffff':'#111111',popbtn:btn,popon:contrast('#ffffff',btn)>=4.5?'#ffffff':'#000000'};
+}
 function applyTheme(){
   const [,bg,card,raise,text,dim]=BACKGROUNDS[colors.bg], accent=ACCENTS[colors.accent][1];
   const light=text!=='#ffffff', tint=mix(accent,bg,.2);
@@ -950,7 +1006,8 @@ function applyTheme(){
     done:mix(accent,card,.1),
     on:contrast('#ffffff',accent)>=4.5?'#ffffff':'#000000',
     redtext:readable(accent,light?'#000000':'#ffffff',[bg,card,raise],4.8),
-    deep:readable(accent,'#000000',['#ffffff'],6)};
+    deep:readable(accent,'#000000',['#ffffff'],6),
+    ...popupColors(light,accent)};
   const root=document.documentElement;
   for(const [k,v] of Object.entries(vars))root.style.setProperty('--'+k,v);
   root.style.colorScheme=light?'light':'dark';
@@ -973,6 +1030,22 @@ $('#schemes').onclick=e=>{
   colors[key]=color;store.set(THEME,JSON.stringify(colors));applyTheme();
   $(`[data-key="${key}"][data-color="${color}"]`).focus({preventScroll:true});
 };
+/* Achievements */
+function renderAch(){
+  const tile=a=>{const on=!!state.achievements[a.id];
+    return`<li class="ach ${on?'on':''}"><div class="achbox" role="img" aria-label="${on?'Achieved':'Locked'}"></div><div class="achname">${a.secret&&!on?'???':esc(a.title)}</div></li>`};
+  const sect=(name,list,none)=>`<h3>${name}</h3>${list.length?`<ul class="achgrid">${list.map(tile).join('')}</ul>`:`<p class="achnone">${none}</p>`}`;
+  $('#achPanel').innerHTML=sect('Standard',ACHIEVEMENTS.filter(a=>!a.secret))+sect('Secret',ACHIEVEMENTS.filter(a=>a.secret),'No secret achievements yet.');
+}
+function showAch(show){
+  $('#achPanel').hidden=!show;$('#achBtn').setAttribute('aria-expanded',show);
+  $('#achBtn').lastElementChild.textContent=show?'▲':'▼';
+  if(show)renderAch();
+}
+$('#achBtn').onclick=()=>transition(async()=>{
+  if($('#achPanel').hidden){showAch(true);await expand($('#achPanel'))}
+  else{const end=await collapse($('#achPanel'));showAch(false);end()}
+});
 /* Tab arrangement */
 function renderTabRows(){
   const list=orderedTabs(), shown=shownTabs().length;
@@ -1009,7 +1082,7 @@ $('#tabRows').onclick=e=>{
   (again&&!again.disabled?again:$(`#tabRows li[data-id="${CSS.escape(id)}"] [data-vis]`))?.focus({preventScroll:true});
   render(); /* the bar behind the overlay updates, and moves off a tab that was just hidden */
 };
-$('#settingsDlg').addEventListener('close',()=>{showSchemes(false);showTabsPanel(false)});
+$('#settingsDlg').addEventListener('close',()=>{showSchemes(false);showTabsPanel(false);showAch(false)});
 applyTheme();
 
 /* ---------- Video Games and Writing ----------
@@ -1278,7 +1351,7 @@ const WEEK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], WEEKFULL=['Sunday','Mond
 const dateOf=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const shiftDay=(s,n)=>{const d=dateOf(s);d.setDate(d.getDate()+n);return ymdOf(d)};
 const onDay=(c,s)=>c.repeat==='daily'||(c.repeat==='weekly'&&c.days.includes(dateOf(s).getDay()))||(c.repeat==='once'&&c.date===s);
-const lastDone=c=>c.done.length?c.done[c.done.length-1]:'';
+const lastDone=(c,t='9999-12-31')=>c.done.filter(x=>x<=t).pop()||''; /* last check-off on or before day t */
 function prevDay(c,t){
   if(c.repeat==='daily')return shiftDay(t,-1);
   if(c.repeat==='weekly')for(let i=1;i<=7;i++){const s=shiftDay(t,-i);if(onDay(c,s))return s}
@@ -1288,17 +1361,47 @@ function prevDay(c,t){
 function choreState(c,t){
   const done=c.done.includes(t);
   if(c.repeat==='once'){
-    const missed=!done&&c.date<t&&!c.done.length;
+    const missed=!done&&c.date<t&&!c.done.some(x=>x<=t);
     return{done,missed,show:done||c.date===t||missed};
   }
-  const prev=prevDay(c,t), missed=!done&&prev!==null&&c.since<=prev&&lastDone(c)<prev;
+  const prev=prevDay(c,t), missed=!done&&prev!==null&&c.since<=prev&&lastDone(c,t)<prev;
   return{done,missed,show:done||onDay(c,t)||missed};
 }
 const scheduleText=c=>c.repeat==='daily'||(c.repeat==='weekly'&&c.days.length===7)?'Every day':c.repeat==='weekly'?c.days.map(n=>WEEK[n]).join(', '):'Once · '+dateOf(c.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const niceDay=s=>dateOf(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+/* ---- XP ----
+   A day is a win if every task on its list was checked off, a loss if any was not; a day with no tasks is skipped.
+   A win earns 10 XP, plus 50% of 10 for each streak milestone reached. Milestones come at streak days 10, 25, 50, 90 ...
+   (each gap is 1.5x the one before, rounded up to the next 5). A loss resets the streak and the bonus. */
+const milestones=[];
+{let gap=10,at=0;for(let i=0;i<30;i++){at+=gap;milestones.push(at);gap=Math.ceil(gap*1.5/5)*5}}
+const xpFor=day=>10+5*milestones.filter(m=>m<=day).length;
+function dayResult(t){
+  const rows=state.chores.filter(c=>c.since<=t).map(c=>choreState(c,t)).filter(r=>r.show);
+  return rows.length?(rows.every(r=>r.done)?'win':'loss'):null;
+}
+function grantAchievements(day){
+  const got=ACHIEVEMENTS.filter(a=>a.streak&&state.xp.streak>=a.streak&&!state.achievements[a.id]);
+  for(const a of got)state.achievements[a.id]=day;
+  return got;
+}
+/* Judge every finished day not yet judged (the app may not have been opened for a few days). */
+function settleXP(){
+  const x=state.xp, last=shiftDay(today(),-1);
+  if(x.settled>=last)return;
+  let d=shiftDay(x.settled,1);const earned=[];
+  for(let n=0;d<=last&&n<400;n++,d=shiftDay(d,1)){
+    const r=dayResult(d);
+    if(r==='win'){x.streak++;x.total+=xpFor(x.streak);earned.push(...grantAchievements(d))}else if(r==='loss')x.streak=0;
+  }
+  x.settled=last;save();
+  if(earned.length)toast(`★ Achievement${earned.length>1?'s':''} earned: ${earned.map(a=>a.title).join(', ')}`,null,7000);
+}
 let choreDay='', choresOpen=false;
 function renderChores(){
+  settleXP();
   const t=today(), tomorrow=shiftDay(t,1);choreDay=t;
+  $('#xpTotal').textContent=state.xp.total;$('#xpStreak').textContent=state.xp.streak;$('#xpWin').textContent='+'+xpFor(state.xp.streak+1);
   const rows=state.chores.map(c=>({c,...choreState(c,t)})).filter(r=>r.show);
   const order=[...rows.filter(r=>!r.done&&!r.missed),...rows.filter(r=>r.missed),...rows.filter(r=>r.done)];
   const n=rows.filter(r=>r.done).length, total=order.length;
@@ -1309,7 +1412,7 @@ function renderChores(){
   const next=state.chores.filter(c=>onDay(c,tomorrow));
   $('#choreTomorrow').innerHTML=next.length?next.map(c=>`<li>${esc(c.name)}</li>`).join(''):'<li class="empty">Nothing planned.</li>';
   const all=$('#choreAll');
-  all.innerHTML=state.chores.length?`<ul>${state.chores.map(c=>`<li data-chore="${esc(c.id)}"><span class="cinfo">${esc(c.name)}<small>${scheduleText(c)}</small></span>${editHTML('chedit','chore',c.name)}${removeHTML('chdel','chore',c.name)}</li>`).join('')}</ul>`:'<p class="cdate">No chores yet.</p>';
+  all.innerHTML=state.chores.length?`<ul>${state.chores.map(c=>`<li data-chore="${esc(c.id)}"><span class="cinfo">${esc(c.name)}<small>${scheduleText(c)}</small></span>${editHTML('chedit','task',c.name)}${removeHTML('chdel','task',c.name)}</li>`).join('')}</ul>`:'<p class="cdate">No tasks yet.</p>';
   all.hidden=!choresOpen;
   $('#allChores').classList.toggle('on',choresOpen);
   $('#allChoresBtn').setAttribute('aria-expanded',choresOpen);$('#allChoresArrow').textContent=state.chores.length+' '+(choresOpen?'▲':'▼');
@@ -1323,18 +1426,19 @@ $('#choreToday').addEventListener('change',e=>{
   const now=$(`#choreToday [data-chore="${CSS.escape(id)}"]`);
   if(now){now.querySelector('input').focus({preventScroll:true});slideFrom(now,oldTop)}
 });
-$('#allChoresBtn').onclick=()=>transition(async()=>{
+const toggleAllChores=()=>transition(async()=>{
   const panel=$('#choreAll');
   if(!choresOpen){choresOpen=true;renderChores();await expand(panel)}
   else{const end=await collapse(panel);choresOpen=false;renderChores();end()}
 });
+$('#allChoresBtn').onclick=$('#allChoresArrow').onclick=toggleAllChores;
 /* Add / edit dialog */
 let choreEditing=null, choreDays=new Set();
 const paintDays=()=>{$('#chDays').innerHTML=WEEK.map((w,i)=>`<button type="button" data-d="${i}" aria-pressed="${choreDays.has(i)}" aria-label="${WEEKFULL[i]}">${w[0]}</button>`).join('')};
 const showRepeat=()=>{const r=$('#chRepeat').value;$('#chDaysF').hidden=r!=='weekly';$('#chDateF').hidden=r!=='once'};
 function openChore(c){
   choreEditing=c||null;
-  $('#choreH').textContent=c?'Edit chore':'Add chore';$('#chSave').textContent=c?'Save':'Add chore';
+  $('#choreH').textContent=c?'Edit task':'Add task';$('#chSave').textContent=c?'Save':'Add task';
   $('#chName').value=c?c.name:'';$('#chRepeat').value=c?c.repeat:'daily';
   choreDays=new Set(c?c.days:[]);$('#chDate').value=c&&c.date?c.date:today();$('#chErr').hidden=true;
   paintDays();showRepeat();$('#choreDlg').showModal();$('#chName').focus();
@@ -1344,7 +1448,7 @@ $('#chDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i
 $('#choreForm').onsubmit=e=>{
   e.preventDefault();
   const name=$('#chName').value.trim(), repeat=$('#chRepeat').value, err=m=>{$('#chErr').textContent=m;$('#chErr').hidden=false};
-  if(!name){$('#chName').value='';return err('Give the chore a name.')}
+  if(!name){$('#chName').value='';return err('Give the task a name.')}
   if(repeat==='weekly'&&!choreDays.size)return err('Pick at least one day.');
   if(repeat==='once'&&!$('#chDate').value)return err('Pick a date.');
   const data={name,repeat,days:repeat==='weekly'?[...choreDays].sort():[],date:repeat==='once'?$('#chDate').value:''};
@@ -1359,7 +1463,7 @@ $('#choreAll').onclick=e=>{
   if(b.dataset.act==='chedit')openChore(c);
   else{
     const i=state.chores.indexOf(c);state.chores.splice(i,1);save();renderChores();
-    toast('Chore removed',()=>{if(!byId(state.chores,c.id))state.chores.splice(i,0,c)},REMOVAL);
+    toast('Task removed',()=>{if(!byId(state.chores,c.id))state.chores.splice(i,0,c)},REMOVAL);
   }
 };
 /* The list changes at midnight: check when the app is opened again and once a minute while it is open. */
@@ -1419,11 +1523,30 @@ $('#taskForm').onsubmit=e=>{
 
 /* ---------- Runs ---------- */
 let runDay='';
+async function removeRunDay(day){
+  const name=dayName(day), idx=state.runDays.indexOf(day), runs=state.runs.filter(r=>r.day===day), rest=state.restDays.includes(day);
+  if(idx<0)return;
+  if(runs.length&&!await ask(`Remove ${name} and its ${runs.length} run${runs.length>1?'s':''}?`,'Remove'))return;
+  const where=runs.map(r=>[r,state.runs.indexOf(r)]);
+  state.runDays.splice(idx,1);state.runs=state.runs.filter(r=>r.day!==day);state.restDays=state.restDays.filter(d=>d!==day);
+  save();renderRuns();
+  toast(name+' removed',()=>{
+    if(state.runDays.includes(day))return;
+    state.runDays.splice(Math.min(idx,state.runDays.length),0,day);
+    for(const [r,i] of where)state.runs.splice(Math.min(i,state.runs.length),0,r);
+    if(rest)state.restDays.push(day);
+  },REMOVAL);
+}
 $('#running').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.day){
     runDay=b.dataset.day;$('#runForm').reset();$('#runError').hidden=true;
     $('#runH').textContent='Add run: '+dayName(runDay);$('#runDlg').showModal();$('#rLen').focus();
+  }else if(b.dataset.addday){
+    state.runDays.push('d'+uid());save();renderRuns();
+    $('#running .day:last-of-type').scrollIntoView({block:'nearest'});
+  }else if(b.dataset.rmday){
+    removeRunDay(b.dataset.rmday);
   }else if(b.dataset.rest){
     state.restDays.push(b.dataset.rest);save();renderRuns();
   }else if(b.dataset.unrest){
@@ -1449,6 +1572,19 @@ $('#runForm').onsubmit=e=>{
 
 /* ---------- Lifting ---------- */
 let liftDay='';
+async function removeLiftDay(id){
+  const idx=state.liftDays.findIndex(d=>d.id===id), day=state.liftDays[idx], lifts=state.lifts.filter(l=>l.day===id);
+  if(!day)return;
+  if(lifts.length&&!await ask(`Remove ${day.name} and its ${lifts.length} exercise${lifts.length>1?'s':''}?`,'Remove'))return;
+  const where=lifts.map(l=>[l,state.lifts.indexOf(l)]);
+  state.liftDays.splice(idx,1);state.lifts=state.lifts.filter(l=>l.day!==id);if(openSplit===id)openSplit=null;
+  save();renderLifts();
+  toast(day.name+' removed',()=>{
+    if(state.liftDays.some(d=>d.id===id))return;
+    state.liftDays.splice(Math.min(idx,state.liftDays.length),0,day);
+    for(const [l,i] of where)state.lifts.splice(Math.min(i,state.lifts.length),0,l);
+  },REMOVAL);
+}
 const lift=el=>state.lifts.find(l=>l.id===el.closest('.lift').dataset.id);
 $('#lifting').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -1463,9 +1599,18 @@ $('#lifting').onclick=e=>{
       now.querySelector(`.${control}`).focus({preventScroll:true});
       if(next){await expand(panel(next));now.scrollIntoView({block:'nearest',behavior:lessMotion()?'auto':'smooth'})}
     });
+  }else if(b.dataset.addday){
+    openEntry({title:'Add day',save:'Add day',name:{label:'Day name (for example Push, or Upper body)'},done:v=>{
+      const id='l'+uid();state.liftDays.push({id,name:v.name});save();renderLifts();
+    }});
+  }else if(b.dataset.act==='ldedit'){
+    const d=state.liftDays.find(x=>x.id===b.closest('[data-splitday]').dataset.splitday);
+    openEntry({title:'Rename day',name:{label:'Day name',value:d.name},done:v=>{d.name=v.name;save();renderLifts()}});
+  }else if(b.dataset.act==='lddel'){
+    removeLiftDay(b.closest('[data-splitday]').dataset.splitday);
   }else if(b.dataset.split){
     liftDay=b.dataset.split;$('#liftForm').reset();
-    $('#liftH').textContent='Add exercise: '+SPLIT[liftDay];$('#liftDlg').showModal();$('#lName').focus();
+    $('#liftH').textContent='Add exercise: '+liftDayName(liftDay);$('#liftDlg').showModal();$('#lName').focus();
   }else{
     const i=state.lifts.indexOf(lift(b)), [gone]=state.lifts.splice(i,1);
     save();renderLifts();
@@ -1553,7 +1698,7 @@ async function applyImport(next,msg,settings={}){
   state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=shownTabs()[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
   warn('');save();$('#importDlg').close();closeSettings();render();toast(msg);
 }
-$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, chores, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
+$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, daily tasks, XP, achievements, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
 $('#mergeBtn').onclick=()=>{
   const next=structuredCopy(state);
   for(const c of incoming.categories)if(!next.categories.some(x=>x.id===c.id))next.categories.push(c);
@@ -1562,6 +1707,8 @@ $('#mergeBtn').onclick=()=>{
     if(i<0)next.tasks.push(t);else if(t.updated>next.tasks[i].updated)next.tasks[i]=t;
   }
   for(const r of incoming.runs)if(!next.runs.some(x=>x.id===r.id))next.runs.push(r);
+  for(const d of incoming.runDays)if(!next.runDays.includes(d))next.runDays.push(d);
+  for(const d of incoming.liftDays)if(!next.liftDays.some(x=>x.id===d.id))next.liftDays.push(d);
   next.restDays=[...new Set([...next.restDays,...incoming.restDays])]; /* normalize drops any that now have runs */
   for(const l of incoming.lifts){
     const i=next.lifts.findIndex(x=>x.id===l.id);
@@ -1587,6 +1734,7 @@ $('#mergeBtn').onclick=()=>{
     const mine=next.chores.find(x=>x.id===c.id);
     if(!mine)next.chores.push(c);else mine.done=[...new Set([...mine.done,...c.done])].sort().slice(-30);
   }
+  for(const [id,day] of Object.entries(incoming.achievements))if(!next.achievements[id]||day<next.achievements[id])next.achievements[id]=day;
   applyImport(normalize(next),'Backup merged');
 };
 $('#restoreBtn').onclick=async()=>{
