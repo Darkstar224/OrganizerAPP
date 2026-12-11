@@ -119,6 +119,87 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .xpbar div:first-child{border-left:0}
 .xpbar b{display:block;font-size:22px;line-height:1.2;color:var(--redtext)}
 .xpbar span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.toolcard{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 16px;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.toolcard span{flex:1;min-width:0}
+.toolcard strong{display:block;font-size:17px}
+.toolcard small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--dim)}
+.toolcard b{font-size:24px;color:var(--redtext)}
+#toolList{list-style:none;margin:0;padding:0}
+.toolbody.full{padding:0;max-width:none;overflow:hidden;display:flex}
+.lp{flex:1;display:flex;min-width:0;min-height:0;width:100%}
+.lpgrid{flex:1 1 50%;min-width:0;overflow-y:auto;scrollbar-gutter:stable}
+.lpcells{display:grid;max-width:900px;margin:0 auto}
+.lp:not(.split) .lpgrid{padding-bottom:env(safe-area-inset-bottom)}
+.lpcell{width:100%;min-width:0;min-height:0;height:var(--lpch);padding:2px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:var(--lpfs,9px);font-weight:600;line-height:1.1;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.lpcell svg{display:block;margin:auto;height:82%;max-height:100%;width:auto;max-width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpcell .num{display:block;font-size:calc(var(--lpfs)*var(--k,1.4));font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.lpread{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px;overflow-wrap:anywhere}
+.lpcell svg .lpsq{fill:none;stroke:var(--red);stroke-width:2.4}
+.lpcell.light svg{height:88%}
+.lpcell.filled.light{background:#000}
+.lpcell.light.chosen{box-shadow:inset 0 0 0 2px var(--on);border-color:var(--on)}
+.lpcell.light.linked{box-shadow:inset 0 0 0 2px #4ade80}
+.lpcell.filled{background:var(--tint);border:2px solid var(--red)}
+.lpcell.chosen{background:var(--red);color:var(--on);border-color:var(--redtext)}
+.lpcell.gray{opacity:.4;filter:grayscale(1);border-color:var(--line)}
+.lpcell{position:relative}
+.lpdot{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1.5px solid currentColor;box-sizing:content-box;opacity:.85;pointer-events:none}
+.lptxt{display:block;font-size:.74em;line-height:1.05;margin:0 -4px;overflow-wrap:normal}
+.lpdot.l{left:3px}.lpdot.r{right:3px}
+.lpdot.pos{background:#22c55e;border-color:#4ade80;opacity:1}
+.lpdot.neg{background:#ef4444;border-color:#f87171;opacity:1}
+.lpcell.filled{padding-left:13px;padding-right:13px}
+.lpcell.locked{opacity:.2}
+.lpsettings input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.lpswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:14px;font-size:16px}
+.lpswitch input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:52px;height:30px;min-height:0;padding:0;border-radius:15px;background:var(--bg);border:2px solid var(--line);transition:background .15s}
+.lpswitch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .15s,background .15s}
+.lpswitch input:checked{background:var(--red);border-color:var(--red)}
+.lpswitch input:checked::after{transform:translateX(22px);background:var(--on)}
+.lpswitch input:focus-visible{outline:2px solid var(--redtext);outline-offset:2px}
+.lpscale{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.lpsettings .label b{float:right;color:var(--redtext)}
+.lpcell.linked{background:#1f7a3a;border-color:#4ade80;color:#fff}
+.lppanel{flex:1 1 50%;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-left:2px solid var(--red)}
+.lppanel[hidden]{display:none}
+.lphead{display:flex;align-items:center;gap:6px}
+.lphead h3{margin:0;font-size:18px}
+.lphead .icon{width:44px;min-width:44px;color:var(--text);font-size:20px}
+.lpsettings{flex:1;min-height:40px}
+.lpsettings .label{display:block;margin-bottom:6px}
+.lpremove{background:none;color:var(--redtext);border:2px solid var(--red)}
+.blocklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.blocklist button{padding:0 8px;background:var(--bg);color:var(--text);border:1px solid var(--line);font-size:15px}
+@media (orientation:portrait){.lp.split{flex-direction:column}.lp.split .lppanel{border-left:0;border-top:2px solid var(--red)}}
+#toolDlg[open]{display:flex;flex-direction:column;width:100%;max-width:none;height:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;background:var(--bg)}
+.toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px 18px;background:var(--card);border-bottom:2px solid var(--red)}
+.toolbar h2{margin:0;font-size:20px}
+.toolbar .icon{width:48px;color:var(--text);font-size:22px}
+.toolbody{flex:1;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}
+.fback{width:auto;min-width:0;padding:0 16px;margin-bottom:12px;background:none;color:var(--redtext);border:2px solid var(--red)}
+.flist{list-style:none;margin:0;padding:0}
+.flist li{margin-bottom:10px}
+.ftext{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
+.fform h3{margin:0 0 4px;font-size:20px}
+.fform .ftext{font-size:16px;margin-bottom:4px}
+.fgroup{grid-column:1/-1;margin:8px 0 0;font-size:14px;font-weight:650;color:var(--text)}
+.finputs label.wide{grid-column:1/-1}
+.fmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.fmodes button{padding:0 8px;background:var(--bg);color:var(--text);border:2px solid var(--line)}
+.fmodes button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.fresult .res.head{border-top:0;padding-bottom:0}
+.fresult .res.head span{color:var(--text);font-weight:700}
+.fnote{margin:0 0 14px;font-size:14px;color:var(--dim)}
+.finputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-bottom:14px}
+.finputs label{display:block;font-size:14px;color:var(--dim)}
+.finputs input{display:block;width:100%;margin-top:4px;font-size:18px}
+.fresult{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:12px}
+.fresult .res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.fresult .res:first-child{border-top:0}
+.fresult .res span{color:var(--dim)}
+.fresult .res strong{font-size:20px;color:var(--redtext);text-align:right;overflow-wrap:anywhere}
+.fresult .hintline{margin:8px 0;color:var(--dim)}
+.fresult .errline{margin:8px 0;color:var(--redtext);font-weight:600}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:start}
 .ccol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
 .ccol h2{margin:0;font-size:17px}
@@ -283,6 +364,7 @@ dialog h2{margin:0 0 14px;font-size:19px}
     <div id="gameList"></div>
     <button type="button" id="addGameBtn">+ Add game</button>
   </div>
+  <div id="tools" hidden><ul id="toolList"></ul></div>
   <div id="chores" hidden>
     <div class="xpbar" aria-label="Experience">
       <div><b id="xpTotal">0</b><span>Total XP</span></div>
@@ -417,6 +499,17 @@ dialog h2{margin:0 0 14px;font-size:19px}
   </form>
 </dialog>
 
+<dialog id="toolDlg" aria-labelledby="toolH">
+  <div class="toolbar"><h2 id="toolH"></h2><button type="button" class="icon" data-close aria-label="Close tool">✕</button></div>
+  <div class="toolbody" id="toolBody"></div>
+</dialog>
+
+<dialog id="blockDlg" aria-labelledby="blockH">
+  <h2 id="blockH">Pick a block</h2>
+  <div class="blocklist" id="blockList"></div>
+  <div class="row"><button type="button" data-close>Cancel</button></div>
+</dialog>
+
 <dialog id="choreDlg" aria-labelledby="choreH">
   <form id="choreForm">
     <h2 id="choreH">Add task</h2>
@@ -501,25 +594,32 @@ const blankCourses=()=>CLASSES.map(()=>({name:'',updated:0}));
 function dayBefore(){const d=new Date();d.setDate(d.getDate()-1);return ymdOf(d)}
 /* Achievements: `secret` ones show "???" until earned. Earned ones are remembered with the day they were earned. */
 const ACHIEVEMENTS=[10,25,50,75,100,150,200].map(n=>({id:'streak'+n,title:n+' Day Streak',streak:n,secret:false}));
-const CHORES='chores', ymdOf=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); /* the Tasks tab: a daily task list (stored as `chores`) */
+const LOGIC_TYPES=['AND','OR','XOR','NOR','Distance sensor','Speed sensor','Altitude sensor','Angle sensor','Compass','Gravity sensor','Arithmetic block','Functions block','Aggregate block','Accumulator','Comparison block','Randomizer','Number display','Hue light panel','Input'];
+const GATES=['AND','OR','XOR','NOR'];
+const NOT_YET=['Arithmetic block','Functions block','Aggregate block','Accumulator','Comparison block','Randomizer']; /* blocks that do nothing yet get "(X)" next to their name */
+const blockName=t=>NOT_YET.includes(t)?t+' (X)':t;
+const SENSORS=['Distance sensor','Speed sensor','Altitude sensor','Angle sensor','Compass','Gravity sensor'];
+const VALUED=['Input',...SENSORS]; /* blocks with a number box; they send what is typed there */
+const TOOLS='tools', CHORES='chores', ymdOf=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); /* the Tasks tab: a daily task list (stored as `chores`) */
 const CODE='code', CTYPES={game:'Game',app:'App',model:'3D model',script:'Script',other:'Other'}, BSTATUS={open:'Open',fixed:'Fixed'};
 const GAMES='games', WRITING='writing'; /* these tabs list games or worlds, then projects and tasks */
 const WSTATUS={todo:'To Do',drafting:'Drafting',editing:'Editing',finished:'Finished'};
 const UNITS={min:'min',mi:'mi',km:'km'};
 const validRun=r=>typeof r.day==='string'&&r.day.length>0&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
-const defaults=()=>({version:13,runDays:[...DAYS],liftDays:Object.entries(SPLIT).map(([id,name])=>({id,name})),achievements:{},xp:{total:0,streak:0,settled:dayBefore()},chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Tasks']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
+const defaults=()=>({version:17,logic:{blocks:[]},runDays:[...DAYS],liftDays:Object.entries(SPLIT).map(([id,name])=>({id,name})),achievements:{},xp:{total:0,streak:0,settled:dayBefore()},chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Tasks'],['tools','','Tools']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
 
 /* Validate and clean anything from storage or an imported file. Throws if unusable. */
 function normalize(d){
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(!obj(d)||!Array.isArray(d.tasks)||!Array.isArray(d.categories))throw new Error('This is not an Organizer backup.');
-  if(d.version>13)throw new Error('This backup is from a newer version of the app.');
+  if(d.version>17)throw new Error('This backup is from a newer version of the app.');
   const str=(v,f='')=>typeof v==='string'?v:f;
   const unique=()=>{const seen=new Set();return v=>{let id=str(v)||uid();while(seen.has(id))id=uid();seen.add(id);return id}};
   const cid=unique(), tid=unique();
   const categories=d.categories.filter(obj).map(c=>{const id=cid(c.id);return{id,name:id===CHORES?'Tasks':str(c.name).trim()||'Untitled',emoji:str(c.emoji)}}); /* this tab's name is fixed */
   if(!categories.length)categories.push(...defaults().categories);
   if(!categories.some(c=>c.id===CHORES))categories.push({id:CHORES,name:'Tasks',emoji:''}); /* tab added after older saves */
+  if(!categories.some(c=>c.id===TOOLS))categories.push({id:TOOLS,name:'Tools',emoji:''});
   const tasks=d.tasks.map(t=>{
     if(!obj(t))throw new Error('The file contains a damaged task.');
     let category=str(t.category);
@@ -592,7 +692,24 @@ function normalize(d){
   if(obj(d.achievements))for(const a of ACHIEVEMENTS)if(ymd.test(d.achievements[a.id]))achievements[a.id]=d.achievements[a.id];
   /* a day cannot be both a rest day and have runs */
   const restDays=runDays.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
-  return{version:13,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores,xp,achievements,runDays,liftDays};
+  /* Logic planner: blocks sit on a 6-wide grid; `to` lists the blocks that receive this block's output */
+  const logic={blocks:[]};
+  if(obj(d.logic)&&Array.isArray(d.logic.blocks)){
+    const taken=new Set(), ids=new Set();
+    for(const b of d.logic.blocks.slice(0,400)){
+      if(!obj(b)||typeof b.id!=='string'||!b.id||b.id.length>40||ids.has(b.id)||!LOGIC_TYPES.includes(b.type))continue;
+      const col=Number(b.col), row=Number(b.row);
+      if(!Number.isInteger(col)||col<0||col>5||!Number.isInteger(row)||row<0||row>499||taken.has(col+','+row))continue;
+      taken.add(col+','+row);ids.add(b.id);const nb={id:b.id,type:b.type,col,row,to:Array.isArray(b.to)?b.to:[]};
+      if(VALUED.includes(b.type))nb.value=typeof b.value==='string'&&b.value.length<=30&&(b.value===''||Number.isFinite(Number(b.value)))?b.value:'';
+      if(SENSORS.includes(b.type))nb.mute=b.mute===true;
+      if(GATES.includes(b.type)){const sc=Number(b.scale);nb.scale=Number.isFinite(sc)?Math.round(Math.max(-1,Math.min(1,sc))*100)/100:1}
+      logic.blocks.push(nb);
+    }
+    const inputIds=new Set(logic.blocks.filter(b=>b.type==='Input').map(b=>b.id)); /* nothing can be wired into an Input block */
+    for(const b of logic.blocks)b.to=[...new Set(b.to.filter(x=>typeof x==='string'&&x!==b.id&&ids.has(x)&&!inputIds.has(x)))];
+  }
+  return{version:17,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores,xp,achievements,runDays,liftDays,logic};
 }
 
 /* ---------- Storage ---------- */
@@ -716,7 +833,7 @@ function visible(){
 }
 function renderTabs(){
   const open_=state.tasks.filter(t=>t.status!=='done');
-  const btn=(id,text)=>{const n=id===WORKOUTS||id===GAMES||id===WRITING||id===CODE||id===CHORES?0:open_.filter(t=>t.category===id).length;return`<button class="tab" data-tab="${esc(id)}" aria-pressed="${tab===id}">${esc(text)}${n?`<small>${n}</small>`:''}</button>`};
+  const btn=(id,text)=>{const n=id===WORKOUTS||id===GAMES||id===WRITING||id===CODE||id===CHORES||id===TOOLS?0:open_.filter(t=>t.category===id).length;return`<button class="tab" data-tab="${esc(id)}" aria-pressed="${tab===id}">${esc(text)}${n?`<small>${n}</small>`:''}</button>`};
   const el=$('#tabs'), x=el.scrollLeft;
   el.innerHTML=shownTabs().map(c=>btn(c.id,label(c))).join('');
   el.scrollLeft=x;
@@ -810,8 +927,8 @@ function renderClasses(){
   /* The one task list moves into whichever class is open. */
   const home=expanded?document.querySelector(`.klass[data-class="${openClass}"] .kpanel`):$('main');
   if(view.parentElement!==home)home.append(view);
-  const ownLayout=[WORKOUTS,GAMES,WRITING,CODE,CHORES].includes(tab);
-  $('#chores').hidden=tab!==CHORES;
+  const ownLayout=[WORKOUTS,GAMES,WRITING,CODE,CHORES,TOOLS].includes(tab);
+  $('#chores').hidden=tab!==CHORES;$('#tools').hidden=tab!==TOOLS;
   $('#code').hidden=tab!==CODE;
   view.hidden=ownLayout||(isHomework&&!expanded);
   $('#worlds').hidden=tab!==WRITING;
@@ -850,7 +967,7 @@ function toast(msg,undo,ms=undo?7000:3500){
     toastTimer=setTimeout(()=>{el.hidden=true;pendingUndo=null},FADE);
   },ms-FADE);
 }
-$('#toast .undo').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render()}};
+$('#toast .undo').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render();if(toolView==='logic')lpDraw()}};
 /* The X closes it right away (a quick fade), and drops any Undo, as if it had timed out. */
 $('#toast .tclose').onclick=()=>{
   const el=$('#toast');clearTimeout(toastTimer);pendingUndo=null;el.classList.add('out','fast');
@@ -1471,6 +1588,450 @@ const choreClock=()=>{if(today()!==choreDay&&!$('#choreDlg').open)renderChores()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)choreClock()});
 setInterval(choreClock,60000);
 
+/* ---------- Tools ----------
+   Each tool opens full screen. To add a tool, add an entry here with a render(body) function. */
+const fmt=x=>{
+  if(!Number.isFinite(x))return String(x);
+  const r=Number(x.toPrecision(10)), a=Math.abs(r);
+  if(Object.is(r,-0)||r===0)return'0';
+  return a>=1e12||a<1e-6?r.toExponential(6).replace(/\.?0+e/,'e'):String(r);
+};
+const money=x=>x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const cplx=(re,im)=>{
+  const r=Number(re.toPrecision(10)), i=Number(Math.abs(im).toPrecision(10));
+  return r===0?`${im<0?'-':''}${fmt(i)}i`:`${fmt(r)} ${im<0?'-':'+'} ${fmt(i)}i`;
+};
+const lineText=(m,b)=>{
+  const mm=Number(m.toPrecision(10)), bb=Number(b.toPrecision(10));
+  const x=mm===0?'':mm===1?'x':mm===-1?'-x':fmt(mm)+'x';
+  if(!x)return'y = '+fmt(bb);
+  return'y = '+x+(bb===0?'':(bb<0?' - ':' + ')+fmt(Math.abs(bb)));
+};
+const rows=(...r)=>({rows:r}), fail=error=>({error});
+const DEG=Math.PI/180, deg=x=>fmt(x)+'°', clean=x=>Math.abs(x)<1e-12?0:x;
+/* Pick which group of boxes to use when several are filled: the one holding the box you edited last, else the first complete one. */
+const pickGroup=(groups,ctx,vals)=>{
+  const ok=groups.filter(g=>g.ids.every(i=>vals[i]!==null&&vals[i]!==undefined));
+  return ok.find(g=>g.ids.includes(ctx.last))||ok[0]||null;
+};
+/* "2x + 3y = 6", "y = -0.5x + 2", "x = 4" -> {m,b} or {vertical,k}; null if it cannot be read */
+function parseLine(str){
+  const t=str.toLowerCase().replace(/\s/g,'').replace(/[−–—]/g,'-').replace(/[*·×]/g,'');
+  if(!/^[0-9.+\-xy=]+$/.test(t)||(t.match(/=/g)||[]).length!==1)return null;
+  const side=q=>{
+    const o={x:0,y:0,c:0};if(q==='')return null;
+    const terms=q.match(/[+-]?[^+-]+/g);if(!terms||terms.join('')!==q)return null;
+    for(const term of terms){
+      const sign=term[0]==='-'?-1:1, m=/^(\d*\.?\d*)([xy]?)$/.exec(term.replace(/^[+-]/,''));
+      if(!m||(m[1]===''&&m[2]===''))return null;
+      const coef=m[1]===''?1:Number(m[1]);if(!Number.isFinite(coef))return null;
+      if(m[2]==='x')o.x+=sign*coef;else if(m[2]==='y')o.y+=sign*coef;else o.c+=sign*coef;
+    }
+    return o;
+  };
+  const [l,r]=t.split('=').map(side);if(!l||!r)return null;
+  const A=l.x-r.x, B=l.y-r.y, C=r.c-l.c;
+  if(B!==0)return{m:-A/B,b:C/B};
+  return A!==0?{vertical:true,k:C/A}:null;
+}
+function lineRows(L,using,extra=[]){
+  const rowsOut=[['Using',using]];
+  if(L.vertical){
+    rowsOut.push(['Slope','Undefined (vertical line)'],['y-intercept',L.k===0?'The whole y-axis':'None'],['x-intercept',fmt(L.k)],['Line','x = '+fmt(L.k)]);
+  }else{
+    const xi=L.m===0?(L.b===0?'Every x (the x-axis)':'None'):fmt(-L.b/L.m);
+    rowsOut.push(['Slope',fmt(L.m)],['y-intercept',fmt(L.b)],['x-intercept',xi],['Line',lineText(L.m,L.b)]);
+  }
+  return{rows:[...rowsOut,...extra]};
+}
+const LINE_GROUPS=[
+  {name:'two points',ids:['x1','y1','x2','y2']},{name:'the line',ids:['line']},
+  {name:'slope and y-intercept',ids:['m','b']},{name:'slope and a point',ids:['m','x1','y1']}
+];
+/* A form is {inputs, solve(vals, ctx)}: vals maps each input id to a number (text boxes: a string), null when blank.
+   solve returns rows, an error, or null while more is needed. */
+const FORMULAS=[
+  {id:'quadratic',name:'Quadratic formula',text:'x = (−b ± √(b² − 4ac)) ÷ 2a',note:'Solves ax² + bx + c = 0',inputs:['a','b','c'],
+   solve:({a,b,c})=>{
+     if(a===0)return fail('a cannot be 0. Then it is a straight line, not a quadratic.');
+     const D=b*b-4*a*c;
+     if(D>0){const q=Math.sqrt(D);return rows(['Discriminant',fmt(D)],['x₁',fmt((-b+q)/(2*a))],['x₂',fmt((-b-q)/(2*a))])}
+     if(D===0)return rows(['Discriminant','0'],['x (double root)',fmt(-b/(2*a))]);
+     const re=-b/(2*a), im=Math.sqrt(-D)/(2*Math.abs(a));
+     return rows(['Discriminant',fmt(D)],['x₁ (complex)',cplx(re,im)],['x₂ (complex)',cplx(re,-im)]);
+   }},
+  {id:'lines',name:'Lines',text:'y = mx + b  ·  d = √((x₂ − x₁)² + (y₂ − y₁)²)',desc:'Slope, y-intercept, distance and midpoint',
+   note:'Fill in any one of: two points, a slope and y-intercept, a slope and a point (x₁, y₁), or the line itself (like y = 2x + 1). If you fill in more than one, it uses the box you edited last.',
+   optional:true,
+   inputs:[{id:'x1',label:'x₁',group:'Point 1'},{id:'y1',label:'y₁'},{id:'x2',label:'x₂',group:'Point 2'},{id:'y2',label:'y₂'},
+     {id:'m',label:'Slope (m)',group:'Slope and y-intercept'},{id:'b',label:'y-intercept (b)'},
+     {id:'line',label:'The line (y = 2x + 1, 2x + 3y = 6, x = 4)',type:'text',group:'Or type the line',wide:true}],
+   solve:(v,ctx)=>{
+     const g=pickGroup(LINE_GROUPS,ctx,v);if(!g)return null;
+     if(g.name==='the line'){
+       const L=parseLine(v.line);
+       return L?lineRows(L,'The line'):fail('I could not read that line. Try something like y = 2x + 1, 2x + 3y = 6, or x = 4.');
+     }
+     if(g.name==='two points'){
+       const {x1,y1,x2,y2}=v, extra=[['Distance',fmt(Math.hypot(x2-x1,y2-y1))],['Midpoint',`(${fmt((x1+x2)/2)}, ${fmt((y1+y2)/2)})`]];
+       if(x1===x2&&y1===y2)return rows(['Using','Two points'],...extra,['Line','Those are the same point, so there is no single line.']);
+       const L=x1===x2?{vertical:true,k:x1}:(()=>{const m=(y2-y1)/(x2-x1);return{m,b:y1-m*x1}})();
+       return lineRows(L,'Two points',extra);
+     }
+     if(g.name==='slope and y-intercept')return lineRows({m:v.m,b:v.b},'Slope and y-intercept');
+     return lineRows({m:v.m,b:v.y1-v.m*v.x1},'Slope and a point');
+   }},
+  {id:'circle',name:'Circle',text:'d = 2r  ·  C = 2πr  ·  A = πr²',desc:'Radius, diameter, circumference and area',
+   note:'Fill in any one and get the rest (if you fill in more than one, it uses the box you edited last).',optional:true,
+   inputs:[['r','Radius'],['d','Diameter'],['C','Circumference'],['A','Area']],
+   solve:(v,ctx)=>{
+     const used=['r','d','C','A'].filter(k=>v[k]!==null);if(!used.length)return null;
+     const k=used.includes(ctx.last)?ctx.last:used[0];
+     if(v[k]<0)return fail('That cannot be negative.');
+     const r=k==='r'?v.r:k==='d'?v.d/2:k==='C'?v.C/(2*Math.PI):Math.sqrt(v.A/Math.PI);
+     return rows(['Radius',fmt(r)],['Diameter',fmt(2*r)],['Circumference',fmt(2*Math.PI*r)],['Area',fmt(Math.PI*r*r)]);
+   }},
+  {id:'triangles',name:'Triangles',text:'a² + b² = c²  ·  sin, cos, tan  ·  area',desc:'Right triangles, any triangle, area and trig',
+   modes:[
+    {id:'right',name:'Right triangle',text:'a² + b² = c²  ·  sin A = a ÷ c',optional:true,
+     note:'Fill in any two values (at least one a side) and get the rest. a and b are the legs, c is the longest side, angle A is opposite a. Angles are in degrees.',
+     inputs:[['a','Side a'],['b','Side b'],['c','Side c (longest)'],['A','Angle A'],['B','Angle B']],
+     solve:({a,b,c,A,B})=>{
+       const given=[a,b,c,A,B].filter(x=>x!==null).length;
+       if(given<2)return null;
+       if(given>2)return fail('Fill in just two values. That is enough to find everything else.');
+       if([a,b,c].some(x=>x!==null&&x<=0))return fail('Sides must be greater than 0.');
+       if([A,B].some(x=>x!==null&&(x<=0||x>=90)))return fail('The other two angles of a right triangle are between 0° and 90°.');
+       if(a===null&&b===null&&c===null)return fail('Include at least one side. Angles alone cannot give the size.');
+       let ra,rb,rc,rA;
+       if([a,b,c].filter(x=>x!==null).length===2){
+         if(c===null){ra=a;rb=b;rc=Math.hypot(a,b)}
+         else if(a===null){if(c<=b)return fail('c is the longest side, so it must be longer than the other one.');rb=b;rc=c;ra=Math.sqrt(c*c-b*b)}
+         else{if(c<=a)return fail('c is the longest side, so it must be longer than the other one.');ra=a;rc=c;rb=Math.sqrt(c*c-a*a)}
+         rA=Math.atan2(ra,rb)/DEG;
+       }else{
+         rA=A!==null?A:90-B;const t=rA*DEG;
+         if(a!==null){ra=a;rb=a/Math.tan(t);rc=a/Math.sin(t)}
+         else if(b!==null){rb=b;ra=b*Math.tan(t);rc=b/Math.cos(t)}
+         else{rc=c;ra=c*Math.sin(t);rb=c*Math.cos(t)}
+       }
+       return rows(['Side a',fmt(ra)],['Side b',fmt(rb)],['Side c',fmt(rc)],['Angle A',deg(rA)],['Angle B',deg(90-rA)],['Right angle C','90°'],['Area',fmt(ra*rb/2)],['Perimeter',fmt(ra+rb+rc)]);
+     }},
+    {id:'any',name:'Any triangle',text:'a ÷ sin A = b ÷ sin B = c ÷ sin C',optional:true,
+     note:'Fill in any three values, at least one a side, and get the rest (law of sines and cosines). Angle A is opposite side a, and so on. Angles are in degrees.',
+     inputs:[['a','Side a'],['A','Angle A'],['b','Side b'],['B','Angle B'],['c','Side c'],['C','Angle C']],
+     solve:v=>{
+       const S=[v.a,v.b,v.c], T=[v.A,v.B,v.C], ks=S.filter(x=>x!==null).length, kt=T.filter(x=>x!==null).length;
+       if(ks+kt<3)return null;
+       if(ks+kt>3)return fail('Fill in just three values. That is enough to find the rest.');
+       if(ks===0)return fail('Include at least one side. Angles alone cannot give the size.');
+       if(S.some(x=>x!==null&&x<=0))return fail('Sides must be greater than 0.');
+       if(T.some(x=>x!==null&&(x<=0||x>=180)))return fail('Angles must be between 0° and 180°.');
+       if(kt>=2&&T.filter(x=>x!==null).reduce((p,q)=>p+q,0)>=180)return fail('Two angles of a triangle must add up to less than 180°.');
+       const fromSides=s=>[0,1,2].map(i=>{const j=(i+1)%3,k=(i+2)%3;return Math.acos(Math.max(-1,Math.min(1,(s[j]**2+s[k]**2-s[i]**2)/(2*s[j]*s[k]))))/DEG});
+       const sols=[];
+       if(kt===0){
+         const [a,b,c]=S;
+         if(a+b<=c||a+c<=b||b+c<=a)return fail('Those sides cannot make a triangle. The two shorter sides must add up to more than the longest.');
+         sols.push([S,fromSides(S)]);
+       }else if(kt===1){
+         const i=T.findIndex(x=>x!==null), j=(i+1)%3, k=(i+2)%3;
+         if(S[i]===null){ /* two sides and the angle between them */
+           const s=[...S];s[i]=Math.sqrt(S[j]**2+S[k]**2-2*S[j]*S[k]*Math.cos(T[i]*DEG));
+           const t=fromSides(s);t[i]=T[i];sols.push([s,t]);
+         }else{ /* two sides and an angle opposite one of them */
+           const o=S[j]!==null?j:k, q=o===j?k:j, sinO=S[o]*Math.sin(T[i]*DEG)/S[i];
+           if(sinO>1+1e-12)return fail('No triangle fits those numbers.');
+           const O1=Math.asin(Math.min(1,sinO))/DEG, tries=Math.abs(O1-90)<1e-9?[O1]:[O1,180-O1];
+           for(const O of tries){
+             const Q=180-T[i]-O;if(Q<=1e-9)continue;
+             const s=[...S],t=[...T];t[o]=O;t[q]=Q;s[q]=S[i]*Math.sin(Q*DEG)/Math.sin(T[i]*DEG);sols.push([s,t]);
+           }
+           if(!sols.length)return fail('No triangle fits those numbers.');
+         }
+       }else{
+         const t=[...T],m=T.findIndex(x=>x===null);t[m]=180-T.filter(x=>x!==null).reduce((p,q)=>p+q,0);
+         const i=S.findIndex(x=>x!==null), ratio=S[i]/Math.sin(t[i]*DEG);
+         sols.push([t.map((ang,n)=>S[n]!==null?S[n]:ratio*Math.sin(ang*DEG)),t]);
+       }
+       const out=[];
+       sols.forEach(([s,t],n)=>{
+         if(sols.length>1)out.push([`Solution ${n+1}`,null]);
+         out.push(['Side a',fmt(s[0])],['Side b',fmt(s[1])],['Side c',fmt(s[2])],['Angle A',deg(t[0])],['Angle B',deg(t[1])],['Angle C',deg(t[2])],
+           ['Area',fmt(s[1]*s[2]*Math.sin(t[0]*DEG)/2)],['Perimeter',fmt(s[0]+s[1]+s[2])]);
+       });
+       if(sols.length>1)out.unshift(['Two triangles fit',null]);
+       return{rows:out};
+     }},
+    {id:'area',name:'Area',text:'A = ½bh  ·  Heron  ·  A = ½ab sin C',optional:true,
+     note:'Fill in one set of boxes. If you fill in more than one, it uses the box you edited last.',
+     inputs:[{id:'base',label:'Base',group:'Base and height'},{id:'height',label:'Height'},
+       {id:'s1',label:'Side 1',group:'Three sides'},{id:'s2',label:'Side 2'},{id:'s3',label:'Side 3'},
+       {id:'p',label:'Side 1',group:'Two sides and the angle between them'},{id:'q',label:'Side 2'},{id:'ang',label:'Angle (degrees)'}],
+     solve:(v,ctx)=>{
+       const g=pickGroup([{name:'Base and height',ids:['base','height']},{name:'Three sides',ids:['s1','s2','s3']},{name:'Two sides and the angle',ids:['p','q','ang']}],ctx,v);
+       if(!g)return null;
+       if(g.ids.some(i=>v[i]<=0&&!(i==='height'&&v[i]===0)))return fail('Those must be greater than 0.');
+       if(g.name==='Base and height')return rows(['Using',g.name],['Area',fmt(v.base*v.height/2)]);
+       if(g.name==='Three sides'){
+         const {s1,s2,s3}=v;if(s1+s2<=s3||s1+s3<=s2||s2+s3<=s1)return fail('Those sides cannot make a triangle.');
+         const h=(s1+s2+s3)/2;return rows(['Using',g.name],['Area',fmt(Math.sqrt(h*(h-s1)*(h-s2)*(h-s3)))],['Perimeter',fmt(s1+s2+s3)]);
+       }
+       if(v.ang>=180)return fail('The angle must be less than 180°.');
+       return rows(['Using','Two sides and the angle'],['Area',fmt(v.p*v.q*Math.sin(v.ang*DEG)/2)]);
+     }},
+    {id:'trig',name:'Trig',text:'sin = opp ÷ hyp  ·  cos = adj ÷ hyp  ·  tan = opp ÷ adj',optional:true,
+     note:'Fill in an angle to get sin, cos and tan, or fill in a sin, cos or tan value to get the angle. If you fill in more than one, it uses the box you edited last.',
+     inputs:[['deg','Angle (degrees)'],['rad','Angle (radians)'],['sin','sin value'],['cos','cos value'],['tan','tan value']],
+     solve:(v,ctx)=>{
+       const used=['deg','rad','sin','cos','tan'].filter(k=>v[k]!==null);if(!used.length)return null;
+       const k=used.includes(ctx.last)?ctx.last:used[0];
+       let d;
+       if(k==='deg')d=v.deg;else if(k==='rad')d=v.rad/DEG;
+       else if(k==='sin'||k==='cos'){
+         if(Math.abs(v[k])>1)return fail(`${k} is always between -1 and 1.`);
+         d=(k==='sin'?Math.asin(v.sin):Math.acos(v.cos))/DEG;
+       }else d=Math.atan(v.tan)/DEG;
+       const t=d*DEG, tn=Math.tan(t), big=Math.abs(Math.cos(t))<1e-12;
+       const out=[['Angle',deg(clean(d))],['Radians',fmt(clean(d*DEG))],['sin',fmt(clean(Math.sin(t)))],['cos',fmt(clean(Math.cos(t)))],['tan',big?'Undefined':fmt(clean(tn))]];
+       if(k==='sin'||k==='cos'||k==='tan')out.push(['Note','Shows the main angle. Other angles share this value.']);
+       return{rows:out};
+     }}
+   ]},
+  {id:'percent',name:'Percent change',text:'change = (new − old) ÷ |old| × 100',note:'How much something went up or down',inputs:[['from','Old value'],['to','New value']],
+   solve:({from,to})=>{
+     if(from===0)return fail('The old value cannot be 0.');
+     const pct=(to-from)/Math.abs(from)*100;
+     return rows([pct>=0?'Increase':'Decrease',fmt(Math.abs(pct))+'%'],['Difference',fmt(to-from)]);
+   }},
+  {id:'compound',name:'Compound interest',text:'A = P × (1 + r ÷ n)^(n × t)',note:'Rate is a yearly percent. n is how many times a year it compounds (12 = monthly).',
+   inputs:[['P','Starting amount'],['r','Rate (% per year)'],['n','Times per year'],['t','Years']],
+   solve:({P,r,n,t})=>{
+     if(n<=0)return fail('Times per year must be more than 0.');
+     if(t<0)return fail('Years cannot be negative.');
+     const A=P*Math.pow(1+r/100/n,n*t);
+     return rows(['Final amount',money(A)],['Interest earned',money(A-P)]);
+   }}
+];
+/* inputs can be 'id', ['id','Label'] or {id,label,type,group,wide}; modes hold forms of their own */
+const normInputs=list=>list.map(i=>typeof i==='string'?{id:i,label:i,type:'number'}:Array.isArray(i)?{id:i[0],label:i[1],type:'number'}:{type:'number',...i});
+for(const f of FORMULAS){if(f.modes)for(const m of f.modes)m.inputs=normInputs(m.inputs);else f.inputs=normInputs(f.inputs)}
+/* While a form is only partly filled, show nothing; forms marked `optional` decide that for themselves. */
+const runFormula=(f,vals,ctx)=>{
+  if(!f.optional&&f.inputs.some(i=>vals[i.id]===null))return null;
+  return f.solve(vals,ctx);
+};
+let curFormula=null;
+function formulaList(body){
+  curFormula=null;
+  body.innerHTML=`<ul class="flist">${FORMULAS.map(f=>`<li><button type="button" class="toolcard" data-formula="${f.id}"><span><strong>${esc(f.name)}</strong><span class="ftext">${esc(f.desc||f.text)}</span></span><b aria-hidden="true">›</b></button></li>`).join('')}</ul>`;
+  toolView='list';
+}
+function formulaForm(body,f,modeId){
+  curFormula=f;toolView=f.id;
+  const mode=f.modes?(f.modes.find(m=>m.id===modeId)||f.modes[0]):f;
+  let prevGroup='';
+  const fields=mode.inputs.map(i=>{
+    const head=i.group&&i.group!==prevGroup?`<h4 class="fgroup">${esc(i.group)}</h4>`:'';prevGroup=i.group||prevGroup;
+    return`${head}<label class="${i.wide?'wide':''}">${esc(i.label)}<input ${i.type==='text'?'type="text" autocapitalize="none" autocorrect="off" spellcheck="false"':'type="number" step="any"'} data-in="${esc(i.id)}" autocomplete="off" enterkeyhint="done"></label>`;
+  }).join('');
+  body.innerHTML=`<button type="button" class="fback" data-fback>‹ All formulas</button>
+    <div class="fform"><h3>${esc(f.name)}</h3>
+    ${f.modes?`<div class="fmodes" role="group" aria-label="${esc(f.name)} calculators">${f.modes.map(m=>`<button type="button" data-fmode="${m.id}" aria-pressed="${m===mode}">${esc(m.name)}</button>`).join('')}</div>`:''}
+    <div class="ftext">${esc(mode.text||f.text)}</div><p class="fnote">${esc(mode.note||f.note||'')}</p>
+    <div class="finputs">${fields}</div>
+    <div class="fresult" role="status" aria-live="polite"></div>
+    <button type="button" class="fclear" data-fclear>Clear</button></div>`;
+  const out=body.querySelector('.fresult');let last=null;
+  const update=()=>{
+    const vals={};let bad=false;
+    for(const i of mode.inputs){
+      const raw=body.querySelector(`[data-in="${CSS.escape(i.id)}"]`).value.trim();
+      if(i.type==='text'){vals[i.id]=raw===''?null:raw;continue}
+      vals[i.id]=raw===''?null:Number(raw);if(raw!==''&&!Number.isFinite(vals[i.id]))bad=true;
+    }
+    const res=bad?fail('Enter numbers only.'):runFormula(mode,vals,{last});
+    out.innerHTML=!res?'<p class="hintline">Fill in the boxes to see the answer.</p>':res.error?`<p class="errline">${esc(res.error)}</p>`:res.rows.map(([l,v])=>v===null?`<div class="res head"><span>${esc(l)}</span></div>`:`<div class="res"><span>${esc(l)}</span><strong>${esc(v)}</strong></div>`).join('');
+  };
+  body.querySelector('.finputs').addEventListener('input',e=>{last=e.target.dataset.in;update()});
+  body.querySelector('[data-fclear]').onclick=()=>{body.querySelectorAll('[data-in]').forEach(el=>el.value='');last=null;update();body.querySelector('[data-in]').focus()};
+  update();
+}
+let toolView='list';
+const TOOLLIST=[
+  {id:'formulas',name:'Formula solver',desc:'Quadratic, distance, slope, and more',render:body=>formulaList(body)},
+  {id:'logic',name:'Logic planner (Beta)',desc:'Plan logic block layouts for Trailmakers',full:true,render:body=>logicPlanner(body)}
+];
+function openTool(id){
+  const tool=TOOLLIST.find(t=>t.id===id);if(!tool)return;
+  $('#toolH').textContent=tool.name;$('#toolBody').classList.toggle('full',!!tool.full);tool.render($('#toolBody'));
+  $('#toolDlg').showModal();$('#toolDlg').appendChild($('#toast')); /* a modal covers the page, so the popup rides inside it */
+  $('#toolBody').scrollTop=0;
+}
+function renderTools(){
+  $('#toolList').innerHTML=TOOLLIST.map(t=>`<li><button type="button" class="toolcard" data-tool="${t.id}"><span><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small></span><b aria-hidden="true">›</b></button></li>`).join('');
+}
+$('#toolList').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)openTool(b.dataset.tool)};
+$('#toolBody').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.formula)formulaForm($('#toolBody'),FORMULAS.find(f=>f.id===b.dataset.formula));
+  else if(b.dataset.fmode)formulaForm($('#toolBody'),curFormula,b.dataset.fmode);
+  else if('fback' in b.dataset){formulaList($('#toolBody'));$('#toolBody').scrollTop=0}
+  else if(toolView==='logic')logicClick(b);
+};
+/* Escape steps back out of a formula first, then closes the tool. */
+$('#toolDlg').addEventListener('cancel',e=>{
+  if(toolView==='logic'){if(lpSel){e.preventDefault();lpSelect(null)}return}
+  if(toolView!=='list'){e.preventDefault();formulaList($('#toolBody'))}
+});
+$('#toolDlg').addEventListener('close',()=>{document.body.appendChild($('#toast'));lpStop();$('#toolBody').innerHTML='';$('#toolBody').classList.remove('full');toolView='list'});
+
+/* ---------- Logic planner ---------- */
+let lpSel=null, lpRO=null, lpTarget=null;
+/* Icons for placed blocks (the pick menu keeps full names). Blocks without an icon here show their name. */
+const LP_ICONS={
+  'Compass':'<circle cx="12" cy="12" r="9"/><path d="M12 5.5l3.6 8.5-3.6-1.7L8.4 14z" fill="currentColor"/>',
+  'Speed sensor':'<path d="M3.5 18a8.5 8.5 0 1 1 17 0z"/><path d="M12 18l4.5-6"/><path d="M5.6 13.2l1.3.7M8.4 9.6l.9 1.1M12 8.3v1.5M15.6 9.6l-.9 1.1M18.4 13.2l-1.3.7"/>',
+  'Angle sensor':'<path d="M4 19h16M4 19L16.5 5.5"/><path d="M12 19a8 8 0 0 0-2.7-5.9"/>',
+  'Altitude sensor':'<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>',
+  'Gravity sensor':'<path d="M12 2.5v8M8.5 7l3.5 3.5L15.5 7"/><path d="M3 21l3.2-7.5h11.6L21 21z"/>',
+  'Arithmetic block':'<path d="M12 5v14M5 12h14"/>',
+  'Functions block':'<path d="M3 13.5l3-1.5 3.2 8L14.5 4H21"/>',
+  'Aggregate block':'<path d="M18 5H6.5l6.5 7-6.5 7H18"/>',
+  'Accumulator':'<rect x="3" y="7" width="18" height="10" rx="1.5"/><rect x="3" y="7" width="9" height="10" fill="currentColor"/>',
+  'Comparison block':'<path d="M16.5 5L7.5 12l9 7"/>',
+  'Randomizer':'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  'Number display':'<path d="M9.5 4l-2 16M16.5 4l-2 16M4 9h17M3 15h17"/>',
+  'Input':'<path d="M3 12h11M9.5 7l5 5-5 5M20 5v14"/>',
+  'Hue light panel':'<rect class="lpsq" x="2" y="2" width="20" height="20" rx="2"/>'
+};
+/* What each block is sending right now (a number, or null for nothing). Input sends what you typed; a Number display passes on
+   the sum of what it receives. Other blocks do not send anything yet. */
+const lpSources=id=>lpBlocks().filter(x=>x.to.includes(id)).sort((p,q)=>p.row-q.row||p.col-q.col);
+function lpOutput(id,seen=new Set()){
+  const b=lpBlocks().find(x=>x.id===id);
+  if(!b||seen.has(id))return null;
+  if(VALUED.includes(b.type)){
+    if(b.mute&&lpSources(id).some(x=>{const v=lpOutput(x.id,new Set(seen).add(id));return v!==null&&v!==0}))return null; /* "Mute on input": any input other than 0 silences it */
+    const n=b.value===''||b.value==null?NaN:Number(b.value);return Number.isFinite(n)?n:null;
+  }
+  const mine=new Set(seen).add(id), got=()=>lpSources(id).map(x=>lpOutput(x.id,mine)), add=v=>v.reduce((t,x)=>t+(x===null?0:x),0);
+  if(b.type==='Number display'){const v=got().filter(x=>x!==null);return v.length?add(v):null}
+  if(GATES.includes(b.type)){
+    /* "on" means an input that is sending something other than 0. Result: the inputs added up, held between -1 and 1, times the output scale. */
+    const v=got(), on=v.filter(x=>x!==null&&x!==0).length, sc=b.scale??1;
+    if(b.type==='NOR')return on===0?sc+0:null; /* NOR just sends its scale while nothing is on */
+    const fire=b.type==='AND'?(v.length>0&&on===v.length):b.type==='OR'?on>0:on===1;
+    return fire?Math.max(-1,Math.min(1,add(v)))*sc+0:null;
+  }
+  return null;
+}
+/* Little lights on the left (what the block receives) and right (what it sends): green for positive, red for negative, empty otherwise. */
+function lpDots(b){
+  if(b.type==='Input')return''; /* Inputs have no lights */
+  const ins=lpSources(b.id).map(x=>lpOutput(x.id)).filter(v=>v!==null), got=ins.length?ins.reduce((t,v)=>t+v,0):0, sent=lpOutput(b.id)??0;
+  const c=v=>v>0?'pos':v<0?'neg':'';
+  return`<i class="lpdot l ${c(got)}" aria-hidden="true"></i><i class="lpdot r ${c(sent)}" aria-hidden="true"></i>`;
+}
+const lpRound=v=>Number(v.toFixed(2))||0; /* the cell shows hundredths; the number it sends on stays exact */
+/* What a block receives: its inputs added together, or null when nothing is wired in that sends anything. */
+function lpInput(id){const v=lpSources(id).map(x=>lpOutput(x.id)).filter(x=>x!==null);return v.length?v.reduce((t,x)=>t+x,0):null}
+/* Hue light panel colour: 0.01 to 1 walks the colour wheel from red back round to red; -0.01 to -1 goes black to white. */
+function lpLight(v){
+  if(v===null||v===undefined||v===0)return'';
+  const m=Math.min(1,Math.abs(v));
+  return v>0?`hsl(${(m*360).toFixed(1)},100%,50%)`:`hsl(0,0%,${(m*100).toFixed(1)}%)`;
+}
+const lpFace=(b,val)=>b.type==='Hue light panel'&&lpLight(val)?`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="lpsq" x="2" y="2" width="20" height="20" rx="2" style="fill:${lpLight(val)}"/></svg>`:b.type==='Number display'&&val!==null&&val!==undefined?(()=>{const t=fmt(lpRound(val)),k=t.length<=4?1.7:t.length<=6?1.4:t.length<=9?1.1:.9;return`<span class="num" style="--k:${k}">${esc(t)}</span>`})():lpFaceOf(b.type);
+const lpFaceOf=t=>LP_ICONS[t]?`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${LP_ICONS[t]}</svg>`:`<span class="lptxt">${esc(t)}</span>`;
+const lpBlocks=()=>state.logic.blocks;
+function lpStop(){lpSel=null;lpTarget=null;if(lpRO){lpRO.disconnect();lpRO=null}}
+function logicPlanner(body){
+  lpSel=null;toolView='logic';
+  body.innerHTML=`<div class="lp"><div class="lpgrid" id="lpGrid"><div class="lpcells" id="lpCells"></div></div><aside class="lppanel" id="lpPanel" hidden></aside></div>`;
+  if(lpRO)lpRO.disconnect();
+  let raf=0;
+  lpRO=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(lpDraw)});
+  lpRO.observe($('#lpGrid'));
+  lpDraw();
+}
+function lpDraw(){
+  const grid=$('#lpGrid'), cells=$('#lpCells');if(!grid||!cells)return;
+  const GAP=4, PAD=8, w=grid.clientWidth-PAD*2, cw=(w-GAP*5)/6, ch=cw/2;
+  if(!(cw>0))return;
+  const blocks=lpBlocks(), lowest=blocks.reduce((m,b)=>Math.max(m,b.row),-1);
+  const fill=Math.max(1,Math.floor((grid.clientHeight-PAD*2+GAP)/(ch+GAP)));
+  const rows=lowest<0?fill:Math.max(fill,lowest+6); /* 5 empty rows of buffer under the lowest block */
+  const sel=blocks.find(b=>b.id===lpSel), at={}, out={};for(const b of blocks){at[b.col+','+b.row]=b;if(b.type==='Number display')out[b.id]=lpOutput(b.id);else if(b.type==='Hue light panel')out[b.id]=lpInput(b.id)}
+  let h='';
+  for(let r=0;r<rows;r++)for(let c=0;c<6;c++){
+    const b=at[c+','+r], pos=`Row ${r+1}, column ${c+1}`;
+    if(!b){h+=`<button type="button" class="lpcell" data-cell="${c},${r}" aria-label="${pos}: empty, add a block"></button>`;continue}
+    if(!sel)h+=`<button type="button" class="lpcell filled ${b.type==='Hue light panel'?'light':''}" data-block="${b.id}" aria-label="${pos}: ${esc(b.type)}${out[b.id]!=null?', showing '+fmt(lpRound(out[b.id])):''}">${lpFace(b,out[b.id])}${lpDots(b)}</button>`;
+    else if(b.id===sel.id)h+=`<button type="button" class="lpcell filled ${b.type==='Hue light panel'?'light':''} chosen" data-block="${b.id}" aria-pressed="true" aria-label="${pos}: ${esc(b.type)}, selected">${lpFace(b,out[b.id])}${lpDots(b)}</button>`;
+    else if(b.type==='Input')h+=`<button type="button" class="lpcell filled gray locked" disabled aria-label="${pos}: Input. Inputs cannot receive a wire.">${lpFace(b,null)}</button>`;
+    else{const on=sel.to.includes(b.id);h+=`<button type="button" class="lpcell filled ${b.type==='Hue light panel'?'light':''} ${on?'linked':'gray'}" data-link="${b.id}" aria-pressed="${on}" aria-label="${pos}: ${esc(b.type)}. ${on?'Receives':'Does not receive'} the output of ${esc(sel.type)}">${lpFace(b,out[b.id])}${lpDots(b)}</button>`}
+  }
+  cells.style.cssText=`grid-template-columns:repeat(6,minmax(0,1fr));gap:${GAP}px;padding:${PAD}px;--lpch:${ch}px;--lpfs:${Math.max(7,Math.min(14,cw*0.155)).toFixed(1)}px`;
+  cells.innerHTML=h;
+  const panel=$('#lpPanel');panel.hidden=!sel;
+  $('.lp').classList.toggle('split',!!sel);
+  /* only rebuild the panel when the selection changes, so a typing box keeps focus (and the phone keyboard stays up) */
+  if(!sel)panel.dataset.for='';
+  else if(panel.dataset.for!==sel.id){
+    panel.dataset.for=sel.id;
+    const shown=sel.type==='Number display'?lpOutput(sel.id):null;
+    const sc=sel.scale??1, fs=v=>(v>0?'+':'')+v.toFixed(2);
+    const settings=GATES.includes(sel.type)?`<label class="label" for="lpScale">Output scale <b id="lpScaleOut">${fs(sc)}</b></label><input id="lpScale" type="range" min="-1" max="1" step="0.01" value="${sc}"><div class="lpscale"><span>-1</span><span>0</span><span>1</span></div>`:sel.type==='Number display'?`<span class="label">Output (exact)</span><div class="lpread">${shown===null?'No input':esc(fmt(shown))}</div>`:VALUED.includes(sel.type)?`<label class="label" for="lpValue">Value to send</label><input id="lpValue" type="number" inputmode="decimal" step="any" autocomplete="off" enterkeyhint="done" value="${esc(sel.value||'')}" placeholder="Type a number">${SENSORS.includes(sel.type)?`<label class="lpswitch"><span>Mute on input</span><input type="checkbox" role="switch" id="lpMute"${sel.mute?' checked':''}></label>`:''}`:'';
+    panel.innerHTML=`<div class="lphead"><button type="button" class="icon" data-lpclose aria-label="Unselect block">✕</button><h3>${esc(blockName(sel.type))}</h3></div><div class="lpsettings">${settings}</div><button type="button" class="lpremove" data-lpremove>Remove block</button>`;
+  }
+}
+function lpSelect(id){lpSel=id;lpDraw();if(id){const el=document.querySelector(`[data-block="${id}"]`);el&&el.scrollIntoView({block:'nearest'})}}
+function logicClick(b){
+  if(b.dataset.cell){
+    const [c,r]=b.dataset.cell.split(',').map(Number);lpTarget={col:c,row:r};
+    $('#blockList').innerHTML=LOGIC_TYPES.map(t=>`<button type="button" data-pick="${esc(t)}">${esc(blockName(t))}</button>`).join('');
+    $('#blockDlg').showModal();
+  }else if(b.dataset.block)lpSelect(b.dataset.block);
+  else if(b.dataset.link){
+    const sel=lpBlocks().find(x=>x.id===lpSel), tgt=lpBlocks().find(x=>x.id===b.dataset.link);if(!sel||!tgt||tgt.type==='Input')return;
+    const i=sel.to.indexOf(b.dataset.link);if(i<0)sel.to.push(b.dataset.link);else sel.to.splice(i,1);
+    save();lpDraw();
+  }else if('lpclose' in b.dataset)lpSelect(null);
+  else if('lpremove' in b.dataset){
+    const blocks=lpBlocks(), idx=blocks.findIndex(x=>x.id===lpSel);if(idx<0)return;
+    const gone=blocks[idx], from=blocks.filter(x=>x.to.includes(gone.id)).map(x=>x.id);
+    blocks.splice(idx,1);for(const x of blocks)x.to=x.to.filter(y=>y!==gone.id);
+    lpSel=null;save();lpDraw();
+    toast(gone.type+' removed',()=>{
+      if(lpBlocks().some(x=>x.id===gone.id||(x.col===gone.col&&x.row===gone.row)))return;
+      lpBlocks().push(gone);for(const x of lpBlocks())if(from.includes(x.id)&&!x.to.includes(gone.id))x.to.push(gone.id);
+    },REMOVAL);
+  }
+}
+$('#toolBody').addEventListener('change',e=>{
+  if(e.target.id!=='lpMute')return;
+  const b=lpBlocks().find(x=>x.id===lpSel);if(!b||!SENSORS.includes(b.type))return;
+  b.mute=e.target.checked;save();lpDraw();
+});
+$('#toolBody').addEventListener('input',e=>{
+  if(e.target.id==='lpScale'){
+    const g=lpBlocks().find(x=>x.id===lpSel);if(!g||!GATES.includes(g.type))return;
+    g.scale=Math.round(Math.max(-1,Math.min(1,Number(e.target.value)))*100)/100;
+    const o=$('#lpScaleOut');if(o)o.textContent=(g.scale>0?'+':'')+g.scale.toFixed(2);
+    save();lpDraw();return;
+  }
+  if(e.target.id!=='lpValue')return;
+  const b=lpBlocks().find(x=>x.id===lpSel);if(!b||!VALUED.includes(b.type))return;
+  b.value=e.target.value.slice(0,30);save();lpDraw(); /* displays fed by this block update live */ /* a half-typed number like "-" reads as empty and is kept as empty */
+});
+$('#blockList').onclick=e=>{
+  const b=e.target.closest('[data-pick]');if(!b||!lpTarget)return;
+  if(!lpBlocks().some(x=>x.col===lpTarget.col&&x.row===lpTarget.row))lpBlocks().push({id:'b'+uid(),type:b.dataset.pick,col:lpTarget.col,row:lpTarget.row,to:[],...(GATES.includes(b.dataset.pick)?{scale:1}:{})});
+  lpTarget=null;save();$('#blockDlg').close();lpDraw();
+};
+renderTools();
+
 /* ---------- Task editor ---------- */
 const showClassField=()=>{
   const isHomework=$('#fCat').value===HOMEWORK, done=$('#fStatus option[value=done]');
@@ -1482,7 +2043,7 @@ $('#fCat').addEventListener('change',showClassField);
 function openTask(t){
   editing=t?t.id:null;
   $('#taskH').textContent=t?'Edit task':'New task';
-  $('#fCat').innerHTML=state.categories.filter(c=>![WORKOUTS,GAMES,WRITING,CODE,CHORES].includes(c.id)&&(!tabPref.hidden.includes(c.id)||(t&&t.category===c.id))).map(c=>`<option value="${esc(c.id)}">${esc(label(c))}</option>`).join('');
+  $('#fCat').innerHTML=state.categories.filter(c=>![WORKOUTS,GAMES,WRITING,CODE,CHORES,TOOLS].includes(c.id)&&(!tabPref.hidden.includes(c.id)||(t&&t.category===c.id))).map(c=>`<option value="${esc(c.id)}">${esc(label(c))}</option>`).join('');
   $('#fStatus').innerHTML=Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('#fTitle').value=t?t.title:'';
   $('#fCat').value=t?t.category:tab;
@@ -1698,7 +2259,7 @@ async function applyImport(next,msg,settings={}){
   state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=shownTabs()[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
   warn('');save();$('#importDlg').close();closeSettings();render();toast(msg);
 }
-$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, daily tasks, XP, achievements, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
+$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, daily tasks, XP, achievements, logic planner blocks, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
 $('#mergeBtn').onclick=()=>{
   const next=structuredCopy(state);
   for(const c of incoming.categories)if(!next.categories.some(x=>x.id===c.id))next.categories.push(c);
@@ -1733,6 +2294,13 @@ $('#mergeBtn').onclick=()=>{
   for(const c of structuredCopy(incoming.chores)){
     const mine=next.chores.find(x=>x.id===c.id);
     if(!mine)next.chores.push(c);else mine.done=[...new Set([...mine.done,...c.done])].sort().slice(-30);
+  }
+  for(const b of structuredCopy(incoming.logic.blocks)){ /* a block in a taken spot moves to the first free spot */
+    if(next.logic.blocks.some(x=>x.id===b.id))continue;
+    if(next.logic.blocks.some(x=>x.col===b.col&&x.row===b.row)){
+      for(let i=0;i<3000;i++){const c=i%6,r=Math.floor(i/6);if(!next.logic.blocks.some(x=>x.col===c&&x.row===r)){b.col=c;b.row=r;break}}
+    }
+    next.logic.blocks.push(b);
   }
   for(const [id,day] of Object.entries(incoming.achievements))if(!next.achievements[id]||day<next.achievements[id])next.achievements[id]=day;
   applyImport(normalize(next),'Backup merged');
