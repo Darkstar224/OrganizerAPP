@@ -125,6 +125,38 @@ main{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .toolcard small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--dim)}
 .toolcard b{font-size:24px;color:var(--redtext)}
 #toolList{list-style:none;margin:0;padding:0}
+.tm{max-width:560px;margin:0 auto;padding-bottom:24px}
+.tmsum{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:10px 0;background:var(--bg);color:var(--dim)}
+.tmsum strong{color:var(--text);font-size:19px}
+.tmadd{width:100%;margin:2px 0 12px}
+.tmadd:disabled{opacity:.4}
+.tmempty{margin:0 0 12px}
+.tmlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.tmwrap{position:relative}
+.tmwrap.moving .tm24{display:none}
+.tmblock{box-sizing:border-box;display:flex;align-items:stretch;gap:6px;position:relative}
+.tmtimes{flex:none;width:74px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding:3px 0;font-size:11.5px;line-height:1.2;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmtimes small{font-size:9.5px;color:var(--redtext);font-weight:700}
+.tmcard{flex:1;min-width:0;display:flex;align-items:flex-start;gap:2px;padding:0 2px 0 0;background:var(--tint);border:2px solid var(--red);border-radius:12px;overflow:hidden}
+.tmblock.dragging{z-index:3}
+.tmblock.dragging .tmcard{box-shadow:0 8px 22px rgba(0,0,0,.55);cursor:grabbing}
+.tm24{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--redtext);z-index:2;pointer-events:none}
+.tm24 span{position:absolute;right:0;top:-1px;transform:translateY(-100%);padding:0 6px;font-size:11px;font-weight:700;color:var(--redtext);background:var(--bg);border-radius:6px 6px 0 0}
+.tmover strong{color:var(--redtext)}
+.tmstart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;color:var(--dim)}
+.tmstart input{width:auto;min-width:130px}
+.tmgrip{flex:none;width:38px;min-height:48px;height:48px;padding:0;background:none;border:0;color:var(--dim);touch-action:none;cursor:grab}
+.tmgrip svg{width:22px;height:22px;display:block;margin:auto}
+.tmtext{flex:1;min-width:0;padding-top:5px}
+.tmname{display:block;font-weight:650;overflow-wrap:anywhere;line-height:1.2}
+.tmdur{display:block;font-size:13px;color:var(--dim)}
+.tmblock .edit,.tmblock .icon{width:34px;min-height:48px}
+.tmgap{box-sizing:border-box;margin-left:80px;border:1px dashed var(--line);border-radius:10px;padding:3px 10px;color:var(--dim);font-size:12px;overflow:hidden;line-height:1.4}
+.tmghost .tmcard{background:none;border-style:dashed;opacity:.8}
+.tmcard.tmfloat{position:fixed;z-index:60;margin:0;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.6);background:var(--tint)}
+.tmdurin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tmdurin label{display:flex;align-items:center;gap:8px;color:var(--dim)}
+.tmdurin input{min-width:0;width:100%}
 .toolbody.full{padding:0;max-width:none;overflow:hidden;display:flex}
 .lp{flex:1;display:flex;min-width:0;min-height:0;width:100%}
 .lpgrid{flex:1 1 50%;min-width:0;overflow-y:auto;scrollbar-gutter:stable}
@@ -504,6 +536,21 @@ dialog h2{margin:0 0 14px;font-size:19px}
   <div class="toolbody" id="toolBody"></div>
 </dialog>
 
+<dialog id="timeDlg" aria-labelledby="timeH">
+  <form id="timeForm">
+    <h2 id="timeH"></h2>
+    <div class="field"><label class="label" for="tmName">Name</label><input id="tmName" maxlength="40" autocomplete="off" enterkeyhint="next" placeholder="Homework, Gym, Sleep..."></div>
+    <div class="field"><span class="label" id="tmLenL">Length</span>
+      <div class="tmdurin" role="group" aria-labelledby="tmLenL">
+        <label><input id="tmH" type="number" inputmode="numeric" min="0" step="1" placeholder="0"> hours</label>
+        <label><input id="tmM" type="number" inputmode="numeric" min="0" step="1" placeholder="0"> minutes</label>
+      </div></div>
+    <p class="fnote" id="tmHint"></p>
+    <p class="errline" id="tmErr" role="alert" hidden></p>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="primary" id="tmSave">Add</button></div>
+  </form>
+</dialog>
+
 <dialog id="blockDlg" aria-labelledby="blockH">
   <h2 id="blockH">Pick a block</h2>
   <div class="blocklist" id="blockList"></div>
@@ -595,6 +642,28 @@ function dayBefore(){const d=new Date();d.setDate(d.getDate()-1);return ymdOf(d)
 /* Achievements: `secret` ones show "???" until earned. Earned ones are remembered with the day they were earned. */
 const ACHIEVEMENTS=[10,25,50,75,100,150,200].map(n=>({id:'streak'+n,title:n+' Day Streak',streak:n,secret:false}));
 const LOGIC_TYPES=['AND','OR','XOR','NOR','Distance sensor','Speed sensor','Altitude sensor','Angle sensor','Compass','Gravity sensor','Arithmetic block','Functions block','Aggregate block','Accumulator','Comparison block','Randomizer','Number display','Hue light panel','Input'];
+/* Time blocks sit at a start time (minutes after the day's start) and never overlap: sorted by start, a block that would overlap is pushed
+   down to the end of the one before it, and anything that would end past 48 hours is dropped. (A function declaration so normalize can use it early.) */
+function tmSettle(list){
+  const out=[];let end=0;
+  for(const b of list.map(x=>({...x})).sort((p,q)=>p.start-q.start)){
+    if(b.start<end)b.start=end;
+    if(b.start+b.min>2880)continue;
+    end=b.start+b.min;out.push(b);
+  }
+  return tmSqueeze(out);
+}
+/* The day only stretches past 24 hours when the blocks truly cannot fit: if the last block runs past the end, free gaps are closed
+   (latest gap first) by sliding everything below them up, just enough to bring it back inside. */
+function tmSqueeze(arr){
+  let ex=(arr.length?arr[arr.length-1].start+arr[arr.length-1].min:0)-1440;if(ex<=0)return arr;
+  const gaps=arr.map((b,i)=>b.start-(i?arr[i-1].start+arr[i-1].min:0));
+  for(let i=arr.length-1;i>=0&&ex>0;i--){
+    const d=Math.min(gaps[i],ex);
+    if(d>0){for(let k=i;k<arr.length;k++)arr[k].start-=d;ex-=d}
+  }
+  return arr;
+}
 const GATES=['AND','OR','XOR','NOR'];
 const NOT_YET=['Arithmetic block','Functions block','Aggregate block','Accumulator','Comparison block','Randomizer']; /* blocks that do nothing yet get "(X)" next to their name */
 const blockName=t=>NOT_YET.includes(t)?t+' (X)':t;
@@ -606,13 +675,13 @@ const GAMES='games', WRITING='writing'; /* these tabs list games or worlds, then
 const WSTATUS={todo:'To Do',drafting:'Drafting',editing:'Editing',finished:'Finished'};
 const UNITS={min:'min',mi:'mi',km:'km'};
 const validRun=r=>typeof r.day==='string'&&r.day.length>0&&Object.hasOwn(UNITS,r.unit)&&Number.isFinite(r.length)&&r.length>0&&Number.isInteger(r.bpmMin)&&Number.isInteger(r.bpmMax)&&r.bpmMin>=30&&r.bpmMax<=250&&r.bpmMin<=r.bpmMax;
-const defaults=()=>({version:17,logic:{blocks:[]},runDays:[...DAYS],liftDays:Object.entries(SPLIT).map(([id,name])=>({id,name})),achievements:{},xp:{total:0,streak:0,settled:dayBefore()},chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Tasks'],['tools','','Tools']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
+const defaults=()=>({version:20,logic:{blocks:[]},timeBlocks:[],timeStart:0,runDays:[...DAYS],liftDays:Object.entries(SPLIT).map(([id,name])=>({id,name})),achievements:{},xp:{total:0,streak:0,settled:dayBefore()},chores:[],codeProjects:[],restDays:[],worlds:[],games:[],runs:[],lifts:[],courses:blankCourses(),categories:[['workouts','🏋️','Workouts'],['homework','📚','Homework'],['writing','✍️','Writing'],['games','🎮','Video Games'],['code','💻','Programming'],['chores','','Tasks'],['tools','','Tools']].map(([id,emoji,name])=>({id,emoji,name})),tasks:[]});
 
 /* Validate and clean anything from storage or an imported file. Throws if unusable. */
 function normalize(d){
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(!obj(d)||!Array.isArray(d.tasks)||!Array.isArray(d.categories))throw new Error('This is not an Organizer backup.');
-  if(d.version>17)throw new Error('This backup is from a newer version of the app.');
+  if(d.version>20)throw new Error('This backup is from a newer version of the app.');
   const str=(v,f='')=>typeof v==='string'?v:f;
   const unique=()=>{const seen=new Set();return v=>{let id=str(v)||uid();while(seen.has(id))id=uid();seen.add(id);return id}};
   const cid=unique(), tid=unique();
@@ -692,6 +761,20 @@ function normalize(d){
   if(obj(d.achievements))for(const a of ACHIEVEMENTS)if(ymd.test(d.achievements[a.id]))achievements[a.id]=d.achievements[a.id];
   /* a day cannot be both a rest day and have runs */
   const restDays=runDays.filter(day=>Array.isArray(d.restDays)&&d.restDays.includes(day)&&!runs.some(r=>r.day===day));
+  /* Time manager: blocks stacked in order from a start time. The day is 24 hours, but a list may run past it (up to 48 hours in all). */
+  const timeBlocks=[];
+  if(Array.isArray(d.timeBlocks)){
+    const seenT=new Set();let seq=0;
+    for(const t of d.timeBlocks.slice(0,200)){
+      if(!obj(t)||typeof t.id!=='string'||!t.id||t.id.length>40||seenT.has(t.id))continue;
+      const min=Number(t.min);if(!Number.isInteger(min)||min<1||min>1440)continue;
+      const st=Number(t.start), start=Number.isInteger(st)&&st>=0&&st<=2880?st:seq; /* older saves had no start: they stacked one after another */
+      const name=(typeof t.name==='string'?t.name.trim():'').slice(0,40)||'Time block';
+      seenT.add(t.id);seq=start+min;timeBlocks.push({id:t.id,name,min,start});
+    }
+  }
+  const settledT=tmSettle(timeBlocks);
+  const timeStart=Number.isInteger(d.timeStart)&&d.timeStart>=0&&d.timeStart<1440?d.timeStart:0;
   /* Logic planner: blocks sit on a 6-wide grid; `to` lists the blocks that receive this block's output */
   const logic={blocks:[]};
   if(obj(d.logic)&&Array.isArray(d.logic.blocks)){
@@ -709,7 +792,7 @@ function normalize(d){
     const inputIds=new Set(logic.blocks.filter(b=>b.type==='Input').map(b=>b.id)); /* nothing can be wired into an Input block */
     for(const b of logic.blocks)b.to=[...new Set(b.to.filter(x=>typeof x==='string'&&x!==b.id&&ids.has(x)&&!inputIds.has(x)))];
   }
-  return{version:17,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores,xp,achievements,runDays,liftDays,logic};
+  return{version:20,categories,tasks,runs,lifts,courses,games,worlds,restDays,codeProjects,chores,xp,achievements,runDays,liftDays,logic,timeBlocks:settledT,timeStart};
 }
 
 /* ---------- Storage ---------- */
@@ -967,7 +1050,7 @@ function toast(msg,undo,ms=undo?7000:3500){
     toastTimer=setTimeout(()=>{el.hidden=true;pendingUndo=null},FADE);
   },ms-FADE);
 }
-$('#toast .undo').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render();if(toolView==='logic')lpDraw()}};
+$('#toast .undo').onclick=()=>{const u=pendingUndo;pendingUndo=null;$('#toast').hidden=true;if(u){u();save();render();if(toolView==='logic')lpDraw();else if(toolView==='time')tmDraw()}};
 /* The X closes it right away (a quick fade), and drops any Undo, as if it had timed out. */
 $('#toast .tclose').onclick=()=>{
   const el=$('#toast');clearTimeout(toastTimer);pendingUndo=null;el.classList.add('out','fast');
@@ -1860,7 +1943,8 @@ function formulaForm(body,f,modeId){
 let toolView='list';
 const TOOLLIST=[
   {id:'formulas',name:'Formula solver',desc:'Quadratic, distance, slope, and more',render:body=>formulaList(body)},
-  {id:'logic',name:'Logic planner (Beta)',desc:'Plan logic block layouts for Trailmakers',full:true,render:body=>logicPlanner(body)}
+  {id:'logic',name:'Logic planner (Beta)',desc:'Plan logic block layouts for Trailmakers',full:true,render:body=>logicPlanner(body)},
+  {id:'time',name:'Time manager',desc:'Split your 24 hours into blocks',render:()=>{toolView='time';tmDraw()}}
 ];
 function openTool(id){
   const tool=TOOLLIST.find(t=>t.id===id);if(!tool)return;
@@ -1878,13 +1962,204 @@ $('#toolBody').onclick=e=>{
   else if(b.dataset.fmode)formulaForm($('#toolBody'),curFormula,b.dataset.fmode);
   else if('fback' in b.dataset){formulaList($('#toolBody'));$('#toolBody').scrollTop=0}
   else if(toolView==='logic')logicClick(b);
+  else if(toolView==='time')tmClick(b);
 };
 /* Escape steps back out of a formula first, then closes the tool. */
 $('#toolDlg').addEventListener('cancel',e=>{
   if(toolView==='logic'){if(lpSel){e.preventDefault();lpSelect(null)}return}
+  if(toolView==='time')return;
   if(toolView!=='list'){e.preventDefault();formulaList($('#toolBody'))}
 });
-$('#toolDlg').addEventListener('close',()=>{document.body.appendChild($('#toast'));lpStop();$('#toolBody').innerHTML='';$('#toolBody').classList.remove('full');toolView='list'});
+$('#toolDlg').addEventListener('close',()=>{document.body.appendChild($('#toast'));lpStop();tmDrag=null;$('#toolBody').innerHTML='';$('#toolBody').classList.remove('full');toolView='list'});
+
+/* ---------- Time manager ---------- */
+const DAY=1440, MAXLIST=2880, SNAP=15, TM_PX=.8, TM_MIN_H=52; /* 0.8px per minute, so the whole day is 1152px; tiny blocks are drawn no shorter than a tappable row */
+const tmBlocks=()=>state.timeBlocks, tmUsed=()=>tmBlocks().reduce((n,b)=>n+b.min,0), tmEnd=l=>l.reduce((n,b)=>Math.max(n,b.start+b.min),0);
+const tmFmt=m=>{const h=Math.floor(m/60),r=m%60;return h&&r?`${h}h ${r}m`:h?`${h}h`:`${r}m`};
+let tmDrag=null, tmEditId=null;
+const GRIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const tmClock=m=>{const x=((m%1440)+1440)%1440, h=Math.floor(x/60), ap=h<12?'AM':'PM';return`${h%12||12}:${String(x%60).padStart(2,'0')} ${ap}`};
+/* a time label: "+1" means it falls past the end of the first 24 hours */
+const tmLabel=(elapsed,isEnd)=>{const day=isEnd?Math.ceil(elapsed/DAY)-1:Math.floor(elapsed/DAY);return esc(tmClock(state.timeStart+elapsed))+(day>0?` <small>+${day}</small>`:'')};
+const tmRowH=m=>Math.max(TM_MIN_H,Math.round(m*TM_PX));
+/* Place one block (optionally with a new length) at a start time. Anything it lands on is pushed down to make room.
+   Returns the new sorted list, or null if that would run past 48 hours. */
+function tmResolve(list,id,start,min){
+  const arr=list.map(b=>({...b}));const m=arr.find(b=>b.id===id);
+  if(m){m.start=Math.max(0,start);if(min)m.min=min}
+  arr.sort((a,b)=>a.start-b.start||(a.id===id?-1:b.id===id?1:0));
+  let end=0;for(const b of arr){if(b.start<end)b.start=end;end=b.start+b.min}
+  tmSqueeze(arr);
+  return tmEnd(arr)>MAXLIST?null:arr;
+}
+/* the list as stacked pieces: blocks and the free gaps between them (gaps are drawn exactly to scale) */
+function tmSegs(list){
+  const segs=[];let t=0,y=0;
+  const add=(type,t0,t1,h,b)=>{segs.push({type,t0,t1,y0:y,y1:y+h,b});y+=h+3};
+  for(const b of list){if(b.start>t)add('gap',t,b.start,Math.max(1,Math.round((b.start-t)*TM_PX)));add('block',b.start,b.start+b.min,tmRowH(b.min),b);t=b.start+b.min}
+  if(t<DAY)add('gap',t,DAY,Math.round((DAY-t)*TM_PX));
+  return segs;
+}
+function tmTimeAt(segs,y){ /* pixel height in the stack -> minutes */
+  if(!segs.length)return Math.max(0,y/TM_PX);
+  if(y<=segs[0].y0)return 0;
+  for(const g of segs)if(y<g.y1+3)return g.t0+Math.min(1,Math.max(0,(y-g.y0)/Math.max(1,g.y1-g.y0)))*(g.t1-g.t0);
+  const last=segs[segs.length-1];return last.t1+(y-last.y1)/TM_PX;
+}
+/* snap a start time: nearest 15 minutes, or flush against a neighbour's top/bottom when that is close */
+function tmSnap(T,others,len){
+  let best=Math.max(0,Math.round(T/SNAP)*SNAP), near=null, nd=11;
+  for(const o of others)for(const c of [o.start,o.start+o.min,o.start-len]){if(c>=0&&Math.abs(c-T)<nd){nd=Math.abs(c-T);near=c}}
+  if(near!==null)best=near;
+  for(const o of others)if(best>o.start&&best<o.start+o.min)best=best-o.start<o.min/2?o.start:o.start+o.min; /* dropped onto a block: before or after it */
+  return best;
+}
+function tmRowsHTML(segs,ghostId){
+  let marker=null;const total=segs.length?segs[segs.length-1].t1:0;
+  const html=segs.map((g,i)=>{
+    if(total>DAY&&marker===null&&g.t0<=DAY&&g.t1>DAY)marker=g.t0<DAY?g.y0+(DAY-g.t0)/(g.t1-g.t0)*(g.y1-g.y0):g.y0-1.5;
+    const h=g.y1-g.y0;
+    if(g.type==='gap')return`<li class="tmgap" style="height:${h}px">${h>=22?`Free time: ${tmFmt(g.t1-g.t0)}`:''}</li>`;
+    const b=g.b, times=`<div class="tmtimes"><span class="tm-s">${tmLabel(b.start,false)}</span><span class="tm-e">${tmLabel(b.start+b.min,true)}</span></div>`;
+    if(b.id===ghostId)return`<li class="tmblock tmghost" data-id="${b.id}" style="height:${h}px">${times}<div class="tmcard"></div></li>`;
+    return`<li class="tmblock" data-id="${b.id}" style="height:${h}px">${times}<div class="tmcard">
+      <button type="button" class="tmgrip" data-tmgrip aria-label="Move ${esc(b.name)}. Drag, or use the up and down arrow keys to move it 15 minutes.">${GRIP}</button>
+      <div class="tmtext"><span class="tmname">${esc(b.name)}</span><span class="tmdur">${tmFmt(b.min)}</span></div>
+      ${editHTML('tmedit','time block',b.name)}${removeHTML('tmrm','time block',b.name)}</div></li>`;
+  }).join('');
+  return{html,marker};
+}
+function tmDraw(focusId){
+  if(toolView!=='time')return;
+  const body=$('#toolBody'), top=body.scrollTop, list=tmBlocks(), used=tmUsed(), end=tmEnd(list), over=end-DAY, free=DAY-used;
+  const {html,marker}=tmRowsHTML(tmSegs(list));
+  body.innerHTML=`<div class="tm">
+    <div class="tmsum"><div><strong>${tmFmt(used)}</strong> planned</div>${over>0?`<div class="tmover"><strong>${tmFmt(over)}</strong> over 24h</div>`:`<div><strong>${tmFmt(Math.max(0,free))}</strong> free</div>`}</div>
+    <label class="tmstart"><span>Day starts at</span><input type="time" id="tmStart" value="${String(Math.floor(state.timeStart/60)).padStart(2,'0')}:${String(state.timeStart%60).padStart(2,'0')}"></label>
+    <button type="button" class="primary tmadd" data-tmadd${end>=MAXLIST?' disabled':''}>+ Add time block</button>
+    ${list.length?'':'<p class="hintline tmempty">No time blocks yet. Add one to start splitting up your day.</p>'}
+    <div class="tmwrap"><ol class="tmlist" id="tmList">${html}</ol>${marker!==null?`<div class="tm24" style="top:${marker}px"><span>24 hours</span></div>`:''}</div></div>`;
+  body.scrollTop=top;
+  if(focusId){const g=body.querySelector(`[data-id="${focusId}"] .tmgrip`);g&&g.focus({preventScroll:true})}
+}
+function tmOpen(id){
+  tmEditId=id||null;const b=id?tmBlocks().find(x=>x.id===id):null;if(id&&!b)return;
+  $('#timeH').textContent=b?'Edit time block':'Add time block';$('#tmSave').textContent=b?'Save':'Add';
+  $('#tmName').value=b?b.name:'';$('#tmH').value=b?Math.floor(b.min/60)||'':'';$('#tmM').value=b?(b.min%60||''):'';
+  tmHint();$('#tmErr').hidden=true;
+  $('#timeDlg').showModal();$('#tmName').focus();
+}
+/* what the list would look like with the length typed in the box (null if that is not possible) */
+function tmTry(min){
+  const cur=tmEditId?tmBlocks().find(x=>x.id===tmEditId):null;
+  if(cur)return tmResolve(tmBlocks(),cur.id,cur.start,min);
+  /* a new block goes after the last one; if that would run past 24 hours, into the first free gap it fits in */
+  const id='new', all=tmBlocks();let start=tmEnd(all);
+  if(start+min>DAY){let t=0;for(const o of all){if(o.start-t>=min){start=t;break}t=o.start+o.min}}
+  return tmResolve([...tmBlocks(),{id,name:'',min,start}],id,start);
+}
+function tmHint(){
+  const min=(Number($('#tmH').value)||0)*60+(Number($('#tmM').value)||0);
+  const sim=min>=1&&min<=DAY?tmTry(min):null, end=sim?tmEnd(sim):tmEnd(tmBlocks());
+  $('#tmHint').textContent=!min?`Time left in the day: ${tmFmt(Math.max(0,DAY-end))}`:end>DAY?`This makes your list ${tmFmt(end-DAY)} longer than 24 hours, so the list will stretch to fit.`:`Fits in your day. Time left at the end: ${tmFmt(DAY-end)}`;
+}
+$('#timeForm').addEventListener('input',e=>{if(e.target.id==='tmH'||e.target.id==='tmM')tmHint()});
+$('#timeForm').onsubmit=e=>{
+  e.preventDefault();
+  const fail=m=>{$('#tmErr').textContent=m;$('#tmErr').hidden=false};
+  const name=$('#tmName').value.trim(), h=$('#tmH').value.trim()===''?0:Number($('#tmH').value), m=$('#tmM').value.trim()===''?0:Number($('#tmM').value);
+  if(!name)return fail('Give the block a name.');
+  if(!Number.isInteger(h)||!Number.isInteger(m)||h<0||m<0)return fail('Use whole numbers for hours and minutes.');
+  const min=h*60+m;if(min<1)return fail('Give it a length of at least 1 minute.');
+  if(min>DAY)return fail('A single block can be at most 24 hours.');
+  const next=tmTry(min);if(!next)return fail('That would make the whole list longer than 48 hours.');
+  if(tmEditId)next.find(b=>b.id===tmEditId).name=name.slice(0,40);
+  else{const nb=next.find(b=>b.id==='new');nb.id='t'+uid();nb.name=name.slice(0,40)}
+  state.timeBlocks=next;save();$('#timeDlg').close();tmDraw();
+};
+function tmClick(b){
+  const row=b.closest('.tmblock'), id=row&&row.dataset.id;
+  if('tmadd' in b.dataset)tmOpen();
+  else if(b.dataset.act==='tmedit')tmOpen(id);
+  else if(b.dataset.act==='tmrm'){
+    const list=tmBlocks(), i=list.findIndex(x=>x.id===id);if(i<0)return;
+    const gone=list.splice(i,1)[0];save();tmDraw();
+    toast(gone.name+' removed',()=>{
+      if(tmBlocks().some(x=>x.id===gone.id))return;
+      const next=tmResolve([...tmBlocks(),gone],gone.id,gone.start);if(next)state.timeBlocks=next;
+    },REMOVAL);
+  }
+}
+/* Dragging: a copy of the block follows your finger; a dashed outline shows where it will land (snapping to 15 minutes, or flush to a
+   neighbour), and anything in the way slides down. */
+function tmPreview(){
+  const d=tmDrag, next=tmResolve(tmBlocks(),d.id,d.cur);if(!next)return false;
+  const before=new Map([...d.ol.children].filter(x=>x.dataset.id).map(x=>[x.dataset.id,x.getBoundingClientRect().top]));
+  d.ol.innerHTML=tmRowsHTML(tmSegs(next),d.id).html;
+  if(!lessMotion())for(const x of d.ol.children){
+    const t0=before.get(x.dataset.id);if(t0===undefined||x.dataset.id===d.id)continue;
+    const dy=t0-x.getBoundingClientRect().top;if(dy)x.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:140,easing:'ease'});
+  }
+  return true;
+}
+function tmStep(){
+  const d=tmDrag;if(!d)return;
+  const body=$('#toolBody'), br=body.getBoundingClientRect(), edge=70;
+  if(d.y<br.top+edge)body.scrollTop-=Math.ceil((br.top+edge-d.y)/4);
+  else if(d.y>br.bottom-edge)body.scrollTop+=Math.ceil((d.y-(br.bottom-edge))/4);
+  const top=d.y-d.grab;d.fl.style.top=top+'px';
+  const s=tmSnap(tmTimeAt(d.segs,top-d.ol.getBoundingClientRect().top),d.others,d.len);
+  if(s!==d.cur){const was=d.cur;d.cur=s;if(!tmPreview())d.cur=was}
+  d.raf=requestAnimationFrame(tmStep);
+}
+$('#toolBody').addEventListener('change',e=>{
+  if(e.target.id!=='tmStart')return;
+  const m=/^(\d{1,2}):(\d{2})/.exec(e.target.value);if(!m)return tmDraw();
+  state.timeStart=Math.min(23,Number(m[1]))*60+Math.min(59,Number(m[2]));save();tmDraw();
+});
+$('#toolBody').addEventListener('pointerdown',e=>{
+  const g=e.target.closest&&e.target.closest('[data-tmgrip]');if(!g||toolView!=='time'||tmDrag||(e.pointerType==='mouse'&&e.button!==0))return;
+  const row=g.closest('.tmblock'), blk=tmBlocks().find(x=>x.id===row.dataset.id);if(!blk)return;
+  e.preventDefault();
+  const card=row.querySelector('.tmcard'), r=card.getBoundingClientRect(), fl=card.cloneNode(true), others=tmBlocks().filter(x=>x.id!==blk.id);
+  fl.classList.add('tmfloat');fl.setAttribute('aria-hidden','true');
+  Object.assign(fl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  $('#toolDlg').appendChild(fl);
+  const ol=row.parentElement;
+  tmDrag={id:blk.id,len:blk.min,ol,fl,others,segs:tmSegs(others),grab:e.clientY-r.top,y:e.clientY,pid:e.pointerId,cur:blk.start,raf:0};
+  try{$('#toolBody').setPointerCapture(e.pointerId)}catch{}
+  ol.parentElement.classList.add('moving');tmPreview();tmStep();
+});
+$('#toolBody').addEventListener('pointermove',e=>{if(tmDrag&&e.pointerId===tmDrag.pid)tmDrag.y=e.clientY});
+function tmDrop(e,cancel){
+  const d=tmDrag;if(!d||e.pointerId!==d.pid)return;
+  tmDrag=null;cancelAnimationFrame(d.raf);
+  const from=d.fl.getBoundingClientRect().top;d.fl.remove();
+  if(!cancel){const next=tmResolve(tmBlocks(),d.id,d.cur);if(next){state.timeBlocks=next;save()}}
+  tmDraw();
+  const card=$('#toolBody').querySelector(`[data-id="${d.id}"] .tmcard`);
+  if(card&&!lessMotion()){const dy=from-card.getBoundingClientRect().top;if(dy)card.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:140,easing:'ease-out'})}
+}
+$('#toolBody').addEventListener('pointerup',e=>tmDrop(e,false));
+$('#toolBody').addEventListener('pointercancel',e=>tmDrop(e,true));
+/* Arrow keys: 15 minutes earlier or later; bumping into a neighbour swaps places with it. */
+$('#toolBody').addEventListener('keydown',e=>{
+  const g=e.target.closest&&e.target.closest('[data-tmgrip]');if(!g||toolView!=='time'||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+  e.preventDefault();
+  const id=g.closest('.tmblock').dataset.id, list=tmBlocks(), i=list.findIndex(x=>x.id===id), b=list[i], up=e.key==='ArrowUp';
+  let next=null;
+  if(up){
+    const prev=list[i-1];
+    if(!prev)next=b.start>0?tmResolve(list,id,Math.max(0,b.start-SNAP)):null;
+    else if(b.start-SNAP>=prev.start+prev.min)next=tmResolve(list,id,b.start-SNAP);
+    else next=tmResolve(list,id,prev.start);
+  }else{
+    const nx=list[i+1];
+    if(!nx||b.start+b.min+SNAP<=nx.start)next=tmResolve(list,id,b.start+SNAP);
+    else next=tmResolve(list,nx.id,b.start);
+  }
+  if(next){state.timeBlocks=next;save();tmDraw(id)}
+});
 
 /* ---------- Logic planner ---------- */
 let lpSel=null, lpRO=null, lpTarget=null;
@@ -2259,7 +2534,7 @@ async function applyImport(next,msg,settings={}){
   state=next;blocked=false;open.clear();openClass=null;openSplit=null;for(const T of TREES)T.open={top:null,project:null};tab=shownTabs()[0].id;filter='any';query='';$('#search').value='';pendingUndo=null;
   warn('');save();$('#importDlg').close();closeSettings();render();toast(msg);
 }
-$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, daily tasks, XP, achievements, logic planner blocks, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
+$('#replaceBtn').onclick=async()=>{if(await ask('Replace all current tasks, runs, exercises, course names, rest days, games, worlds, coding projects, daily tasks, XP, achievements, logic planner blocks, time blocks, categories, colors and tab layout with the backup?','Replace'))applyImport(incoming,'Backup restored',incomingSettings)};
 $('#mergeBtn').onclick=()=>{
   const next=structuredCopy(state);
   for(const c of incoming.categories)if(!next.categories.some(x=>x.id===c.id))next.categories.push(c);
@@ -2295,6 +2570,10 @@ $('#mergeBtn').onclick=()=>{
     const mine=next.chores.find(x=>x.id===c.id);
     if(!mine)next.chores.push(c);else mine.done=[...new Set([...mine.done,...c.done])].sort().slice(-30);
   }
+  for(const t of structuredCopy(incoming.timeBlocks)){
+    if(!next.timeBlocks.some(x=>x.id===t.id))next.timeBlocks.push(t);
+  }
+  next.timeBlocks=tmSettle(next.timeBlocks);
   for(const b of structuredCopy(incoming.logic.blocks)){ /* a block in a taken spot moves to the first free spot */
     if(next.logic.blocks.some(x=>x.id===b.id))continue;
     if(next.logic.blocks.some(x=>x.col===b.col&&x.row===b.row)){
